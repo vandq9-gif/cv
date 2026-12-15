@@ -259,7 +259,7 @@ let CUR = "", CUR_POS = null;
 const TABS = {};
 function show(tab) {
   CUR = tab; $$("#side button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  const m = $("#main"); m.innerHTML = ""; m.scrollTop = 0;
+  const m = $("#main"); m.innerHTML = ""; m.scrollTop = 0; m.style.padding = "";
   if (!["connect", "help"].includes(tab) && !D) { m.appendChild(h(`<div class="note">Đang tải dữ liệu…</div>`)); return; }
   $("#prevwrap").style.display = ["stats", "links", "connect", "help"].includes(tab) ? "none" : "";
   TABS[tab](m); try { history.replaceState(null, "", "#" + tab); } catch (e) {}
@@ -390,23 +390,9 @@ function tableHTML(rows, max, head) {
 }
 const merge = list => { const m = {}; list.forEach(([k, v]) => m[k] = (m[k] || 0) + v); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 TABS.stats = m => {
-  m.appendChild(h(`<div><h1>📊 Thống kê truy cập</h1><p class="sub">Số liệu từ GoatCounter cho cả web CV và web chính. Không ghi tên hay thông tin cá nhân người xem.</p></div>`));
-  if (!gcKey()) {
-    const c = h(`<div class="card"><h3>Kết nối GoatCounter (làm 1 lần)</h3><ol class="steps">
-      <li>Mở <a href="https://vandq.goatcounter.com/user/api" target="_blank" rel="noopener">trang tạo mã API</a> (đã đăng nhập GoatCounter).</li>
-      <li>Ô <b>Name</b> gõ <code>admin-cv</code>. Phần quyền chỉ tích <b>Read statistics</b> (đọc thống kê).</li>
-      <li>Bấm <b>New API key</b>, copy dãy mã vừa hiện, dán vào ô dưới.</li></ol>
-      <div class="row"><input type="password" id="gk" placeholder="Dán mã API GoatCounter" style="flex:1;min-width:220px"><button class="btn pri" id="gk-s">Lưu</button></div><div id="gk-st" style="margin-top:10px"></div></div>`);
-    m.appendChild(c);
-    $("#gk-s", c).onclick = async () => { const v = $("#gk", c).value.trim(); if (!v) return; localStorage.setItem("gc_key", v); try { await gc("/stats/total"); show("stats"); } catch (e) { localStorage.removeItem("gc_key"); $("#gk-st", c).innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`; } };
-    return;
-  }
-  const rng = h(`<div class="rng">${[[1, "Hôm nay"], [7, "7 ngày"], [30, "30 ngày"], [90, "3 tháng"], [365, "1 năm"]].map(([d, t]) => `<button class="btn sm${d === RANGE ? " on" : ""}" data-d="${d}">${t}</button>`).join("")}<span style="flex:1"></span><button class="btn sm" id="gk-x">Đổi mã API</button></div>`);
-  m.appendChild(rng);
-  $$("[data-d]", rng).forEach(b => b.onclick = () => { RANGE = +b.dataset.d; show("stats"); });
-  $("#gk-x", rng).onclick = () => { localStorage.removeItem("gc_key"); show("stats"); };
-  const box = h(`<div><div class="note">Đang tải số liệu…</div></div>`); m.appendChild(box);
-  loadStats(box).catch(e => box.innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`);
+  m.style.padding = "0";
+  const f = h(`<iframe src="thong-ke.html?site=cv" title="Thống kê" style="width:100%;height:calc(100vh - 60px);border:0;display:block"></iframe>`);
+  m.appendChild(f);
 };
 async function loadStats(box) {
   const end = new Date(), start = new Date(); if (RANGE === 1) start.setHours(0, 0, 0, 0); else start.setDate(start.getDate() - RANGE + 1);
