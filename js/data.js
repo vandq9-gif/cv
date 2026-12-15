@@ -10,7 +10,8 @@ const CV = {
     "zalo": "0777001183",
     "email": "vandq9@gmail.com",
     "fullProfile": "https://vandq.id.vn",
-    "certLink": "https://vandq.id.vn/ho-so.html#cv-docs"
+    "certLink": "https://vandq.id.vn/ho-so.html#cv-docs",
+    "logo": "images/logo.png"
   },
   "education": [
     {
@@ -468,7 +469,7 @@ const CV = {
   ],
   "service": {
     "slug": "dich-vu-ke-toan",
-    "title": "Dịch vụ kế toán nội bộ online",
+    "title": "Dịch vụ kế toán nội bộ",
     "short": "Cho doanh nghiệp nhỏ, hộ kinh doanh: sổ thu chi, công nợ, lương – BHXH, báo cáo quản trị hằng tháng",
     "lead": "Gửi chứng từ qua Zalo hoặc Google Drive, cuối tháng nhận sổ sách và báo cáo lãi lỗ.",
     "jobs": [
@@ -525,11 +526,11 @@ const CV = {
       "Đã trực tiếp làm kế toán – nhân sự cho doanh nghiệp gia công tại Hải Phòng",
       "Chứng chỉ Kế toán Tổng hợp (ĐH KTQD) và Kế toán Doanh nghiệp (CĐ KTCN HP)",
       "Hiểu sản xuất, công trình – tính chi phí sát thực tế",
-      "Bảo mật số liệu, làm việc online linh hoạt"
+      "Bảo mật số liệu, làm việc linh hoạt tại nhà, nhận nhiều doanh nghiệp"
     ],
     "scope": "Phạm vi: kế toán nội bộ và sổ sách quản trị. Việc ký báo cáo tài chính, nộp tờ khai thuế thay doanh nghiệp do kế toán thuế hoặc đại lý thuế của doanh nghiệp đảm nhận – tôi phối hợp chuẩn bị số liệu.",
     "priceNote": "Báo giá sau khi xem khối lượng công việc và doanh thu thực tế.",
-    "sub": "Cho doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công",
+    "sub": "Làm tại nhà, nhận sổ sách cho nhiều doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công",
     "badges": [
       "Lương tháng này · đã tính xong",
       "Hóa đơn đầu vào · đã đối chiếu",
@@ -549,8 +550,8 @@ const CV = {
         "l": "chứng chỉ kế toán 2026"
       },
       {
-        "v": "100%",
-        "l": "làm việc online"
+        "v": "Trọn gói",
+        "l": "báo giá theo tháng"
       }
     ],
     "apps": [

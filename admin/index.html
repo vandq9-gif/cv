@@ -214,7 +214,7 @@ const SC_PERSON = {
   name: F.text("Họ tên"), intro: F.area("Giới thiệu ngắn (trang đầu)"), area: F.text("Khu vực"),
   phone: F.text("Số điện thoại"), zalo: F.text("Số Zalo"), email: F.text("Email"),
   fullProfile: F.text("Link hồ sơ đầy đủ"), certLink: F.text("Link xem bản chụp chứng chỉ"),
-  photo: F.image("Ảnh chân dung", { max: 900 })
+  photo: F.image("Ảnh chân dung", { max: 900 }), logo: F.image("Logo (góc trên bên trái)", { max: 400 })
 };
 const SC_LOOK = { tone: F.sel("Tông màu web", { reu: "Xanh rêu", than: "Xanh than", nau: "Nâu ấm" }), cover: F.image("Ảnh bìa đầu trang", { max: 2000 }) };
 const SC_EDU = { education: F.list("Học vấn & chứng chỉ", { title: F.text("Tên"), org: F.text("Trường / nơi cấp"), time: F.text("Thời gian") }, { one: "bằng cấp" }), awards: F.lines("Giải thưởng"), languages: F.lines("Ngoại ngữ") };

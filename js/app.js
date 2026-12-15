@@ -19,7 +19,7 @@
   const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   const nav = (pdf) => `<div class="wrap"><nav class="nav">
-    <a class="brand" href="${root}./"><span class="mono">V</span><span>${esc(P.name)}</span></a>
+    <a class="brand" href="${root}./">${P.logo ? `<img class="logo" src="${root}${esc(P.logo)}" alt="">` : `<span class="mono">V</span>`}<span>${esc(P.name)}</span></a>
     <div class="nav-r">${page !== "home" ? `<a class="lk" href="${root}./">Các vị trí ứng tuyển</a>` : `<a class="lk" href="${esc(P.fullProfile)}">Hồ sơ đầy đủ</a>`}
       ${pdf ? `<button class="btn btn-pri" type="button" data-pdf>Tải CV PDF</button>` : `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo</a>`}</div>
   </nav></div>`;
