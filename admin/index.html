@@ -228,7 +228,7 @@ const SC_POS = {
   skills: F.lines("Kỹ năng"), ctaNote: F.text("Dòng chữ ở khối liên hệ cuối trang")
 };
 const SC_SVC = {
-  title: F.text("Tên dịch vụ"), sub: F.text("Dòng phụ"), lead: F.area("Giới thiệu"),
+  title: F.text("Tên dịch vụ"), cover: F.image("Ảnh bìa trang dịch vụ", { max: 2000 }), sub: F.text("Dòng phụ"), lead: F.area("Giới thiệu"),
   badges: F.lines("Nhãn nổi trên ảnh đầu trang"),
   highlights: F.list("Dải số liệu", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
   jobs: F.list("Nhận làm", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề"), d: F.area("Mô tả", { rows: 2 }) }, { one: "việc" }),

@@ -23,7 +23,7 @@
     <div class="nav-r">${page !== "home" ? `<a class="lk" href="${root}./">Các vị trí ứng tuyển</a>` : `<a class="lk" href="${esc(P.fullProfile)}">Hồ sơ đầy đủ</a>`}
       ${pdf ? `<button class="btn btn-pri" type="button" data-pdf>Tải CV PDF</button>` : `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo</a>`}</div>
   </nav></div>`;
-  const hero = (eyebrow, h1, sub, lead, acts) => `<header class="hero${CV.cover ? " cover" : ""}" style="${CV.cover ? `--cover:url('${root}${esc(CV.cover)}')` : ""}"><div class="wrap hero-in">
+  const hero = (eyebrow, h1, sub, lead, acts) => `<header class="hero${CV.cover ? " cover" : ""}" style="${CV.cover ? `--cover:url('${esc(new URL(root + CV.cover, document.baseURI).href)}')` : ""}"><div class="wrap hero-in">
     <div class="hero-txt"><span class="eyebrow">${esc(eyebrow)}</span><h1>${br(h1)}</h1><p class="sub">${esc(sub)}</p><p class="lead">${esc(lead)}</p><div class="acts">${acts}</div></div>
     <div class="photo"><img src="${root}${esc(P.photo)}" alt="Ảnh ${esc(P.name)}"></div>
   </div></header>`;
@@ -70,7 +70,7 @@
       <div class="shot"><div class="shot-top"><i></i><i></i><i></i><span>${esc(a.name)} · dữ liệu mẫu</span></div><img src="${root}${esc(a.img)}" alt="Ảnh chụp ${esc(a.name)} (dữ liệu mẫu)" loading="lazy"></div>
       <div class="ba"><div class="ba-b"><small>Trước</small><p>${esc(a.before)}</p></div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-a"><small>Sau khi dùng</small><p>${esc(a.after)}</p></div></div>
       <div class="app-pts">${a.points.map(x => `<span>${check}${esc(x)}</span>`).join("")}<em>${esc(a.status)}</em></div></div>`).join("");
-    html = nav(false) + `<header class="hero cover svc-hero" style="--cover:url('${root}${esc(CV.cover)}')"><div class="wrap hero-in">
+    html = nav(false) + `<header class="hero cover svc-hero" style="--cover:url('${esc(new URL(root + (S.cover || CV.cover), document.baseURI).href)}')"><div class="wrap hero-in">
       <div class="hero-txt"><span class="eyebrow rv">Dịch vụ cho doanh nghiệp nhỏ</span><h1 class="rv">${esc(S.title)}</h1><p class="sub rv">${esc(S.sub)}</p><p class="lead rv">${esc(S.lead)}</p>
       <div class="acts rv"><a class="btn btn-pri pulse" href="${zalo}" target="_blank" rel="noopener">Liên hệ báo giá qua Zalo</a><a class="btn btn-out" href="#cong-cu">Xem công cụ tôi xây</a></div></div>
       <div class="svc-vis rv"><img src="${root}${esc(apps[0] ? apps[0].img : P.photo)}" alt="" class="svc-shot"><div class="svc-badges">${badges}</div></div>

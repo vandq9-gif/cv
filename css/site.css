@@ -27,7 +27,7 @@ img{max-width:100%;display:block}
 
 /* Đầu trang */
 .hero{background:var(--soft)}
-.hero.cover{color:#fff;background:linear-gradient(95deg,rgba(17,28,25,.92) 0%,rgba(17,28,25,.72) 45%,rgba(17,28,25,.25) 100%),var(--cover) 60% 45%/cover no-repeat}
+.hero.cover{color:#fff;background:linear-gradient(95deg,rgba(10,20,35,.78) 0%,rgba(10,20,35,.5) 45%,rgba(10,20,35,.05) 80%),var(--cover) right center/cover no-repeat;background-color:#0f1d33}
 .hero.cover .eyebrow{color:#d8bd8c}
 .hero.cover .sub{color:#b9dccb}
 .hero.cover .lead{color:rgba(255,255,255,.82)}
@@ -278,3 +278,22 @@ section:has(.steps.flow .rv.in) .steps.flow::before{transform:scaleX(1)}
   .steps.flow::before{display:none}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fbadge,.pulse::after,.ba-arrow,.app-tab.on .bar{animation:none}.svc-shot{transform:none}}
+
+/* Ảnh bìa có sẵn chân dung / chứng chỉ bên phải: ẩn ảnh chồng lên */
+.hero.cover .photo{visibility:hidden}
+.svc-hero .svc-shot{visibility:hidden}
+.hero.cover .hero-in{min-height:min(560px,42vw)}
+@media (max-width:860px){
+  .hero.cover .photo{display:none}
+  .hero.cover{background-position:72% center}
+  .hero.cover .hero-in{min-height:0;padding-top:200px}
+  .svc-hero .svc-vis{display:none}
+}
+.svc-hero.cover{background-size:auto 100%,auto 100%;background-position:0 0,right center}
+.svc-hero .hero-txt{max-width:540px}
+@media (max-width:860px){.hero.cover{background-position:0 0,88% center}.svc-hero.cover{background-size:cover,cover;background-position:0 0,62% center}}
+@media (max-width:860px){
+  .hero.cover,.svc-hero.cover{background:linear-gradient(180deg,rgba(10,20,35,.15) 0,rgba(10,20,35,.55) 150px,rgba(10,20,35,.94) 240px),var(--cover) 92% 0/auto 300px no-repeat;background-color:#0f1d33}
+  .svc-hero.cover{background-position:0 0,60% 0}
+  .hero.cover .hero-in{padding-top:230px}
+}

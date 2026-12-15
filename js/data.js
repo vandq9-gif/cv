@@ -632,7 +632,8 @@ const CV = {
         "t": "Số liệu được giữ kín",
         "d": "Chỉ dùng cho công việc được giao, bàn giao đầy đủ khi kết thúc."
       }
-    ]
+    ],
+    "cover": "images/cover-dich-vu.jpg"
   },
-  "cover": "images/cover.jpg"
+  "cover": "images/cover-van-phong.jpg"
 };
