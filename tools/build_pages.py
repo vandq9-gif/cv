@@ -14,7 +14,7 @@ def page(path, root, attrs, title, desc, pr=False, key='home', url='', st='', sd
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(sd)}">
 <meta property="og:title" content="{esc(st)}">
 <meta property="og:description" content="{esc(sd)}">
 <meta property="og:type" content="website">
