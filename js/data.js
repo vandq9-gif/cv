@@ -367,7 +367,7 @@ const CV = {
         "Số hóa quy trình"
       ],
       "ctaNote": "Hải Phòng · sẵn sàng làm theo ca",
-      "cover": "images/cover.jpg"
+      "cover": "images/uploads/mxoqcpbr-to-truong.jpg"
     },
     {
       "slug": "hanh-chinh-nhan-su-ke-toan",
