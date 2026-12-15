@@ -370,7 +370,7 @@ $("#prev-close").onclick = () => $("#prevwrap").classList.remove("show");
 $("#prev-mobile").onclick = () => { const f = $("#prev"); f.style.maxWidth = f.style.maxWidth ? "" : "390px"; f.style.margin = "0 auto"; };
 
 /* ---------- Xuất bản ---------- */
-function pageHTML(root, attrs, title, desc, pr, V) {
+function pageHTML(root, attrs, title, desc, pr, V, key = "home", url = "") {
   const e = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -381,7 +381,13 @@ function pageHTML(root, attrs, title, desc, pr, V) {
 <meta name="description" content="${e(desc)}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
-<meta property="og:image" content="https://cv.vandq.id.vn/${e(D.person.photo)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Đinh Quý Văn – Hồ sơ ứng tuyển">
+<meta property="og:url" content="https://cv.vandq.id.vn/${e(url)}">
+<meta property="og:image" content="https://cv.vandq.id.vn/${e((D.og || {})[key] || D.person.photo)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${root}css/site.css?v=${V}">
@@ -398,8 +404,8 @@ function buildFiles() {
   const V = new Date().toISOString().replace(/\D/g, "").slice(0, 12), n = D.person.name, files = {};
   files["js/data.js"] = { text: "/* ====== DỮ LIỆU WEB CV – sửa trong /admin hoặc sửa trực tiếp file này ====== */\nconst CV = " + JSON.stringify(D, null, 2) + ";\n" };
   files["index.html"] = { text: pageHTML("", `data-page="home" data-root=""`, `${n} – Hồ sơ ứng tuyển`, D.person.intro, false, V) };
-  D.positions.forEach(p => files[`${p.slug}/index.html`] = { text: pageHTML("../", `data-page="pos" data-slug="${p.slug}" data-root="../"`, `${n} – ${p.title}`, p.lead, true, V) });
-  const S = D.service; files[`${S.slug}/index.html`] = { text: pageHTML("../", `data-page="service" data-root="../"`, `${S.title} – ${n}`, S.lead, false, V) };
+  D.positions.forEach(p => files[`${p.slug}/index.html`] = { text: pageHTML("../", `data-page="pos" data-slug="${p.slug}" data-root="../"`, `${n} – ${p.title}`, p.lead, true, V, p.slug, p.slug + "/") });
+  const S = D.service; files[`${S.slug}/index.html`] = { text: pageHTML("../", `data-page="service" data-root="../"`, `${S.title} – ${n}`, S.lead, false, V, S.slug, S.slug + "/") };
   const now = D.positions.map(p => p.slug).concat([S.slug]);
   ORIG_SLUGS.filter(s => !now.includes(s)).forEach(s => files[`${s}/index.html`] = { del: true });
   for (const p in IMG) files[p] = { b64: IMG[p].b64 };

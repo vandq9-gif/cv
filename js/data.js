@@ -640,5 +640,13 @@ const CV = {
     ],
     "cover": "images/cover-dich-vu.jpg"
   },
-  "cover": "images/cover-van-phong.jpg"
+  "cover": "images/cover-van-phong.jpg",
+  "og": {
+    "dich-vu-ke-toan": "images/og/dich-vu-ke-toan.jpg",
+    "giam-sat-san-xuat": "images/og/giam-sat-san-xuat.jpg",
+    "hanh-chinh-nhan-su-ke-toan": "images/og/hanh-chinh-nhan-su-ke-toan.jpg",
+    "home": "images/og/home.jpg",
+    "to-truong-san-xuat": "images/og/to-truong-san-xuat.jpg",
+    "tro-ly-giam-doc": "images/og/tro-ly-giam-doc.jpg"
+  }
 };
