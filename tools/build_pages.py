@@ -33,6 +33,8 @@ def page(path, root, attrs, title, desc, pr=False, key='home', url='', st='', sd
 <script src="{root}js/data.js?v={V}"></script>
 <script src="{root}js/app.js?v={V}"></script>
 {f'<script src="{root}js/print.js?v={V}"></script>' if pr else ''}
+<script src="{root}js/track.js?v={V}"></script>
+<script data-goatcounter="https://vandq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 ''')

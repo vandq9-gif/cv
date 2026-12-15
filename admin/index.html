@@ -62,6 +62,19 @@ input:focus,textarea:focus,select:focus{outline:2px solid #3f665633;border-color
 .row{display:flex;gap:8px;flex-wrap:wrap}
 ol.steps li{margin:6px 0}
 code{background:#eef1ef;padding:1px 6px;border-radius:5px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(20,30,30,.06)}
+.kpi b{display:block;font-size:26px;color:#3f6656;line-height:1.2}.kpi span{font-size:12.5px;color:#5d6763}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}
+.bars div{flex:1;background:#3f6656;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div:hover{background:#b39364}.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1f2a27;color:#fff;font-size:11.5px;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.blab{display:flex;justify-content:space-between;font-size:11.5px;color:#7a837f;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid #eef0ee;text-align:left;font-size:13.5px;vertical-align:top}
+.tbl th{font-size:12px;color:#7a837f;font-weight:600}.tbl td.n{text-align:right;font-weight:700;white-space:nowrap}
+.meter{height:6px;background:#eef1ef;border-radius:99px;margin-top:4px}.meter i{display:block;height:100%;background:#3f6656;border-radius:99px}
+.rng{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.rng button.on{background:#3f6656;color:#fff;border-color:#3f6656}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
 @media (max-width:1100px){#prevwrap{display:none}#prevwrap.show{display:flex;position:fixed;inset:56px 0 0 0;z-index:90}}
 @media (max-width:720px){nav.side{flex-basis:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #e2e5df}.wrapx{flex-direction:column}nav.side .grp{display:none}nav.side button{white-space:nowrap}.grid2{grid-template-columns:1fr}}
 </style>
@@ -84,6 +97,9 @@ code{background:#eef1ef;padding:1px 6px;border-radius:5px}
     <button data-tab="edu">🎓 Học vấn, giải thưởng</button>
     <button data-tab="positions">📄 Vị trí ứng tuyển</button>
     <button data-tab="service">💼 Dịch vụ kế toán</button>
+    <div class="grp">Theo dõi</div>
+    <button data-tab="stats">📊 Thống kê</button>
+    <button data-tab="links">🔗 Link riêng cho công ty</button>
     <div class="grp">Khác</div>
     <button data-tab="help">❓ Hướng dẫn</button>
   </nav>
@@ -245,6 +261,7 @@ function show(tab) {
   CUR = tab; $$("#side button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   const m = $("#main"); m.innerHTML = ""; m.scrollTop = 0;
   if (!["connect", "help"].includes(tab) && !D) { m.appendChild(h(`<div class="note">Đang tải dữ liệu…</div>`)); return; }
+  $("#prevwrap").style.display = ["stats", "links", "connect", "help"].includes(tab) ? "none" : "";
   TABS[tab](m); try { history.replaceState(null, "", "#" + tab); } catch (e) {}
   setPrevPage();
 }
@@ -332,6 +349,120 @@ TABS.help = m => {
     <li>Xong bấm <b>🚀 Xuất bản</b>. Khoảng 1 phút sau web cập nhật; bấm Ctrl+F5 để xem bản mới.</li>
     <li>Thêm vị trí mới: mục <b>📄 Vị trí ứng tuyển</b> → <b>＋ Thêm vị trí mới</b> hoặc <b>⧉ Nhân bản</b> một vị trí có sẵn rồi sửa.</li></ol></div>`));
 };
+
+/* ---------- Thống kê (GoatCounter) ---------- */
+const GC = "https://vandq.goatcounter.com/api/v0", gcKey = () => localStorage.getItem("gc_key") || "";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function gc(path) {
+  const r = await fetch(GC + path, { headers: { Authorization: "Bearer " + gcKey(), "Content-Type": "application/json" } });
+  if (r.status === 429) { await sleep(1200); return gc(path); }
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "Mã API chưa đúng hoặc chưa có quyền đọc thống kê" : "GoatCounter " + r.status);
+  return r.json();
+}
+let RANGE = 7;
+const iso = d => d.toISOString().slice(0, 19) + "Z";
+function siteName(p) { return p.startsWith("cv.vandq.id.vn") ? "Web CV" : p.includes("vandq.id.vn") || p.includes("github.io") ? "Web chính" : ""; }
+function pageName(p) {
+  const path = p.replace(/^[^/]+/, ""), cv = p.startsWith("cv.vandq.id.vn");
+  if (cv) {
+    if (path === "/" || path === "") return "Trang đầu (web CV)";
+    const pos = (D.positions || []).find(x => path.startsWith("/" + x.slug + "/")); if (pos) return "Vị trí: " + pos.title;
+    if (D.service && path.startsWith("/" + D.service.slug + "/")) return "Dịch vụ kế toán";
+    return path;
+  }
+  const M = { "/": "Trang chủ", "/index.html": "Trang chủ", "/ho-so.html": "Hồ sơ", "/bai-viet.html": "Bài viết", "/du-an.html": "Dự án", "/video.html": "Video", "/chay-bo.html": "Chạy bộ", "/lien-he.html": "Liên hệ" };
+  if (M[path]) return M[path] + " (web chính)";
+  if (path.startsWith("/bai-viet/")) return "Bài: " + path.replace("/bai-viet/", "").replace(".html", "").replace(/-/g, " ");
+  return path + " (web chính)";
+}
+const DEV = n => /phone/i.test(n) && !/tablet/i.test(n) ? "Điện thoại" : /tablet/i.test(n) ? "Máy tính bảng / điện thoại lớn" : /monitor|laptop|computer/i.test(n) ? "Máy tính" : n || "Không rõ";
+function srcName(n) {
+  if (!n) return "Gõ thẳng địa chỉ / không rõ";
+  if (n.startsWith("link-rieng:")) return "🔗 Link riêng: " + n.slice(11);
+  if (/zalo/i.test(n)) return "Zalo"; if (/messenger|m\.me/i.test(n)) return "Messenger";
+  if (/facebook|fb\.|l\.facebook/i.test(n)) return "Facebook"; if (/google/i.test(n)) return "Google";
+  if (/tiktok/i.test(n)) return "TikTok"; if (/vandq\.id\.vn/i.test(n)) return "Từ web của anh";
+  return n;
+}
+function tableHTML(rows, max, head) {
+  if (!rows.length) return `<p class="hint">Chưa có dữ liệu.</p>`;
+  return `<table class="tbl">${head ? `<tr><th>${head[0]}</th><th style="text-align:right">${head[1]}</th></tr>` : ""}${rows.map(r => `<tr><td>${esc(r[0])}<div class="meter"><i style="width:${Math.max(2, r[1] / (max || 1) * 100)}%"></i></div></td><td class="n">${r[1]}</td></tr>`).join("")}</table>`;
+}
+const merge = list => { const m = {}; list.forEach(([k, v]) => m[k] = (m[k] || 0) + v); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+TABS.stats = m => {
+  m.appendChild(h(`<div><h1>📊 Thống kê truy cập</h1><p class="sub">Số liệu từ GoatCounter cho cả web CV và web chính. Không ghi tên hay thông tin cá nhân người xem.</p></div>`));
+  if (!gcKey()) {
+    const c = h(`<div class="card"><h3>Kết nối GoatCounter (làm 1 lần)</h3><ol class="steps">
+      <li>Mở <a href="https://vandq.goatcounter.com/user/api" target="_blank" rel="noopener">trang tạo mã API</a> (đã đăng nhập GoatCounter).</li>
+      <li>Ô <b>Name</b> gõ <code>admin-cv</code>. Phần quyền chỉ tích <b>Read statistics</b> (đọc thống kê).</li>
+      <li>Bấm <b>New API key</b>, copy dãy mã vừa hiện, dán vào ô dưới.</li></ol>
+      <div class="row"><input type="password" id="gk" placeholder="Dán mã API GoatCounter" style="flex:1;min-width:220px"><button class="btn pri" id="gk-s">Lưu</button></div><div id="gk-st" style="margin-top:10px"></div></div>`);
+    m.appendChild(c);
+    $("#gk-s", c).onclick = async () => { const v = $("#gk", c).value.trim(); if (!v) return; localStorage.setItem("gc_key", v); try { await gc("/stats/total"); show("stats"); } catch (e) { localStorage.removeItem("gc_key"); $("#gk-st", c).innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`; } };
+    return;
+  }
+  const rng = h(`<div class="rng">${[[1, "Hôm nay"], [7, "7 ngày"], [30, "30 ngày"], [90, "3 tháng"], [365, "1 năm"]].map(([d, t]) => `<button class="btn sm${d === RANGE ? " on" : ""}" data-d="${d}">${t}</button>`).join("")}<span style="flex:1"></span><button class="btn sm" id="gk-x">Đổi mã API</button></div>`);
+  m.appendChild(rng);
+  $$("[data-d]", rng).forEach(b => b.onclick = () => { RANGE = +b.dataset.d; show("stats"); });
+  $("#gk-x", rng).onclick = () => { localStorage.removeItem("gc_key"); show("stats"); };
+  const box = h(`<div><div class="note">Đang tải số liệu…</div></div>`); m.appendChild(box);
+  loadStats(box).catch(e => box.innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`);
+};
+async function loadStats(box) {
+  const end = new Date(), start = new Date(); if (RANGE === 1) start.setHours(0, 0, 0, 0); else start.setDate(start.getDate() - RANGE + 1);
+  const qs = `start=${iso(start)}&end=${iso(end)}`;
+  const tot = await gc(`/stats/total?${qs}`); await sleep(300);
+  const hits = await gc(`/stats/hits?${qs}&limit=100`); await sleep(300);
+  const refs = await gc(`/stats/toprefs?${qs}&limit=50`); await sleep(300);
+  const sizes = await gc(`/stats/sizes?${qs}&limit=20`); await sleep(300);
+  const locs = await gc(`/stats/locations?${qs}&limit=20`);
+  const pages = (hits.hits || []).filter(x => !x.event), evs = (hits.hits || []).filter(x => x.event);
+  const views = pages.reduce((s, x) => s + x.count, 0);
+  const sum = re => evs.filter(e => re.test(e.path)).reduce((s, e) => s + e.count, 0);
+  const pdf = sum(/^Tải CV PDF/), contact = sum(/^(Nhắn Zalo|Gọi điện|Gửi email)/);
+  const cvViews = pages.filter(x => x.path.startsWith("cv.vandq.id.vn")).reduce((s, x) => s + x.count, 0);
+  // biểu đồ theo ngày
+  const days = {}; (tot.stats || []).forEach(s => days[s.day] = (days[s.day] || 0) + (s.daily || 0));
+  const dk = Object.keys(days).sort(), mx = Math.max(1, ...dk.map(k => days[k]));
+  const hourly = RANGE === 1 && tot.stats && tot.stats[tot.stats.length - 1] ? tot.stats[tot.stats.length - 1].hourly || [] : null;
+  const chart = hourly ? `<div class="bars">${hourly.map((v, i) => `<div style="height:${v / Math.max(1, ...hourly) * 100}%" data-t="${i}h: ${v}"></div>`).join("")}</div><div class="blab"><span>0h</span><span>12h</span><span>23h</span></div>`
+    : `<div class="bars">${dk.map(k => `<div style="height:${days[k] / mx * 100}%" data-t="${k.slice(8, 10)}/${k.slice(5, 7)}: ${days[k]}"></div>`).join("")}</div><div class="blab"><span>${dk[0] ? dk[0].slice(8, 10) + "/" + dk[0].slice(5, 7) : ""}</span><span>${dk.length ? dk[dk.length - 1].slice(8, 10) + "/" + dk[dk.length - 1].slice(5, 7) : ""}</span></div>`;
+  // vị trí: xem vs hành động
+  const posRows = (D.positions || []).concat(D.service ? [{ slug: D.service.slug, title: "Dịch vụ kế toán" }] : []).map(p => {
+    const v = pages.filter(x => x.path.startsWith("cv.vandq.id.vn/" + p.slug + "/")).reduce((s, x) => s + x.count, 0);
+    const a = evs.filter(e => e.path.includes("@ cv.vandq.id.vn/" + p.slug + "/") && !/^Mở hộp/.test(e.path)).reduce((s, e) => s + e.count, 0);
+    return `<tr><td>${esc(p.title)}</td><td class="n">${v}</td><td class="n">${a}</td><td class="n">${v ? Math.round(a / v * 100) + "%" : "–"}</td></tr>`;
+  }).join("");
+  const pageRows = merge(pages.map(x => [pageName(x.path), x.count])).slice(0, 15);
+  const evRows = merge(evs.map(x => [x.path.split(" @ ")[0] + " · " + pageName(x.path.split(" @ ")[1] || ""), x.count])).slice(0, 15);
+  const refRows = merge((refs.stats || []).map(x => [srcName(x.name), x.count]));
+  const devRows = merge((sizes.stats || []).map(x => [DEV(x.name), x.count]));
+  const locRows = (locs.stats || []).map(x => [x.name || "Không rõ", x.count]);
+  const companies = refRows.filter(r => r[0].startsWith("🔗"));
+  box.innerHTML = `
+  <div class="kpis"><div class="kpi"><b>${tot.total ?? views}</b><span>lượt xem cả 2 web</span></div><div class="kpi"><b>${cvViews}</b><span>lượt xem web CV</span></div><div class="kpi"><b>${pdf}</b><span>lần tải CV PDF</span></div><div class="kpi"><b>${contact}</b><span>lần bấm Zalo / gọi / email</span></div></div>
+  <div class="card"><h3>Lượt xem ${RANGE === 1 ? "theo giờ hôm nay" : "theo ngày"}</h3>${chart}</div>
+  <div class="card"><h3>Từng vị trí ứng tuyển: xem và hành động</h3><table class="tbl"><tr><th>Trang</th><th style="text-align:right">Lượt xem</th><th style="text-align:right">Bấm tải CV / liên hệ</th><th style="text-align:right">Tỉ lệ</th></tr>${posRows}</table>
+  <p class="hint">Tỉ lệ cao nghĩa là người xem trang đó hay liên hệ. Trang nhiều lượt xem mà tỉ lệ thấp thì nên sửa nội dung.</p></div>
+  ${companies.length ? `<div class="card"><h3>🔗 Công ty đã mở link riêng</h3>${tableHTML(companies, companies[0][1], ["Công ty", "Lượt mở"])}</div>` : ""}
+  <div class="g2"><div class="card"><h3>Trang được xem nhiều</h3>${tableHTML(pageRows, pageRows[0] && pageRows[0][1])}</div>
+  <div class="card"><h3>Nút được bấm</h3>${tableHTML(evRows, evRows[0] && evRows[0][1])}</div></div>
+  <div class="g2"><div class="card"><h3>Khách đến từ đâu</h3>${tableHTML(refRows, refRows[0] && refRows[0][1])}</div>
+  <div class="card"><h3>Thiết bị</h3>${tableHTML(devRows, devRows[0] && devRows[0][1])}<h3 style="margin-top:14px">Quốc gia</h3>${tableHTML(locRows, locRows[0] && locRows[0][1])}</div></div>
+  <p class="hint">Số liệu có thể thấp hơn thực tế một chút vì một số trình duyệt chặn đếm. Bảng chi tiết bằng tiếng Anh: <a href="https://vandq.goatcounter.com" target="_blank" rel="noopener">vandq.goatcounter.com</a></p>`;
+}
+TABS.links = m => {
+  m.appendChild(h(`<div><h1>🔗 Link riêng cho từng công ty</h1><p class="sub">Gửi link có gắn tên công ty để biết công ty đó đã mở hồ sơ chưa (xem ở mục 📊 Thống kê).</p></div>`));
+  const opts = [["", "Trang đầu"]].concat((D.positions || []).map(p => [p.slug + "/", p.title])).concat(D.service ? [[D.service.slug + "/", D.service.title]] : []);
+  const c = h(`<div class="card"><div class="f"><label>Trang muốn gửi</label><select id="lk-p">${opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select></div>
+    <div class="f"><label>Tên công ty (hoặc người nhận)</label><input type="text" id="lk-c" placeholder="Ví dụ: LG Innotek, Công ty ABC"></div>
+    <div class="f"><label>Link để gửi</label><div class="row"><input type="text" id="lk-o" readonly style="flex:1;min-width:220px"><button class="btn pri" id="lk-cp">Copy</button></div></div>
+    <p class="hint">Mỗi công ty một link. Khi họ mở, mục Thống kê sẽ hiện dòng “🔗 Link riêng: tên công ty”.</p></div>`);
+  m.appendChild(c);
+  const upd2 = () => { const n = slugify($("#lk-c", c).value || ""); $("#lk-o", c).value = "https://cv.vandq.id.vn/" + $("#lk-p", c).value + ($("#lk-c", c).value.trim() ? "?ref=" + n : ""); };
+  $("#lk-p", c).onchange = upd2; $("#lk-c", c).oninput = upd2; upd2();
+  $("#lk-cp", c).onclick = async () => { const v = $("#lk-o", c).value; try { await navigator.clipboard.writeText(v); } catch (e) { $("#lk-o", c).select(); document.execCommand("copy"); } toast("Đã copy link"); };
+};
 function slugify(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "vi-tri"; }
 function uniqSlug(t) { const used = D.positions.map(p => p.slug).concat([D.service.slug, "admin", "css", "js", "images", "tools"]); let s = slugify(t), k = s, i = 2; while (used.includes(k)) k = s + "-" + i++; return k; }
 
@@ -397,7 +528,9 @@ function pageHTML(root, attrs, title, desc, pr, V, key = "home", url = "", st = 
 <div id="app"><noscript><p style="padding:24px">${e(title)} – ${e(desc)}</p></noscript></div>
 <script src="${root}js/data.js?v=${V}"><\/script>
 <script src="${root}js/app.js?v=${V}"><\/script>
-${pr ? `<script src="${root}js/print.js?v=${V}"><\/script>\n` : ""}</body>
+${pr ? `<script src="${root}js/print.js?v=${V}"><\/script>\n` : ""}<script src="${root}js/track.js?v=${V}"><\/script>
+<script data-goatcounter="https://vandq.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>
+</body>
 </html>
 `;
 }
