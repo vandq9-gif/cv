@@ -1,0 +1,515 @@
+/* ====== DỮ LIỆU WEB CV – sửa trong /admin hoặc sửa trực tiếp file này ====== */
+const CV = {
+  "tone": "reu",
+  "person": {
+    "name": "Đinh Quý Văn",
+    "photo": "images/avatar.jpg",
+    "intro": "9 năm sản xuất điện tử · Tổ trưởng 65 người · Trợ lý Giám đốc · Kế toán nội bộ.",
+    "area": "Hải Phòng",
+    "phone": "0777001183",
+    "zalo": "0777001183",
+    "email": "vandq9@gmail.com",
+    "fullProfile": "https://vandq.id.vn",
+    "certLink": "https://vandq.id.vn/ho-so.html#cv-docs"
+  },
+  "education": [
+    {
+      "title": "Quản trị Kinh doanh (đào tạo từ xa)",
+      "org": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+      "time": "Sinh viên năm 3"
+    },
+    {
+      "title": "Chứng chỉ Kế toán Tổng hợp",
+      "org": "Trường Đại học Kinh tế Quốc dân",
+      "time": "08/2026"
+    },
+    {
+      "title": "Chứng chỉ Kế toán Doanh nghiệp",
+      "org": "Trường Cao đẳng Kỹ thuật Công nghiệp Hải Phòng",
+      "time": "11/2026"
+    }
+  ],
+  "awards": [
+    "Leader A – LG Display VH (2023 – 2025)",
+    "Best Practice Cost Improvement (09/2024)"
+  ],
+  "languages": [
+    "Tiếng Việt: bản ngữ",
+    "Tiếng Anh: đọc hiểu cơ bản, đang học thêm"
+  ],
+  "positions": [
+    {
+      "slug": "to-truong-san-xuat",
+      "tag": "Ưu tiên",
+      "title": "Tổ trưởng sản xuất / Tổ trưởng chất lượng (QC)",
+      "short": "9 năm dây chuyền TV OLED · quản lý tới 65 người · tỷ lệ lỗi 10% → 4%",
+      "lead": "9 năm sản xuất TV OLED tại LG Display VH, từ công nhân chuyền lên tổ trưởng.",
+      "metrics": [
+        {
+          "v": "9 năm",
+          "l": "sản xuất điện tử"
+        },
+        {
+          "v": "65 người",
+          "l": "quy mô tổ lớn nhất"
+        },
+        {
+          "v": "10% → 4%",
+          "l": "tỷ lệ lỗi dây chuyền"
+        },
+        {
+          "v": "−10%",
+          "l": "tact time sau cải tiến"
+        }
+      ],
+      "values": [
+        {
+          "icon": "people",
+          "t": "Quản lý đội lớn",
+          "d": "Từng quản lý tổ 65 người, phân ca, kèm người mới."
+        },
+        {
+          "icon": "shield",
+          "t": "Giảm lỗi có số liệu",
+          "d": "Tỷ lệ lỗi 10% → 4%, tact time giảm 10%."
+        },
+        {
+          "icon": "flag",
+          "t": "Đi lên từ chuyền",
+          "d": "4 năm đứng chuyền rồi mới lên tổ trưởng, hiểu việc công nhân."
+        }
+      ],
+      "match": [
+        {
+          "need": "Quản lý tổ, phân công ca",
+          "have": "Tổ trưởng sản xuất 2021 – 2026, quản lý tới 65 người, đào tạo người mới"
+        },
+        {
+          "need": "Kiểm soát chất lượng, giảm lỗi",
+          "have": "Tỷ lệ lỗi 10% → 4% nhờ phân tích lỗi lặp lại và chuẩn hóa thao tác tại chuyền"
+        },
+        {
+          "need": "Cải tiến năng suất, chi phí",
+          "have": "Giảm khoảng 10% tact time; giải Best Practice Cost Improvement 09/2024"
+        },
+        {
+          "need": "Báo cáo, hệ thống quản lý sản xuất",
+          "have": "MES / MAS / ECS; báo cáo ca và tuần bằng Excel"
+        },
+        {
+          "need": "Tuân thủ an toàn, kỷ luật",
+          "have": "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động; Leader A 2023 – 2025"
+        }
+      ],
+      "experience": [
+        {
+          "time": "2021 – 2026",
+          "role": "Tổ trưởng sản xuất",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED; phân công ca theo kế hoạch sản xuất.",
+            "Theo dõi sản lượng, chất lượng trên MES / MAS / ECS; lập báo cáo ca và tuần.",
+            "Chủ trì xử lý lỗi tại chuyền cùng kỹ thuật và QC; giảm tỷ lệ lỗi từ 10% xuống 4%, giảm khoảng 10% tact time."
+          ]
+        },
+        {
+          "time": "2017 – 2021",
+          "role": "Công nhân sản xuất → điều phối nhóm",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Tham gia lắp đặt, chạy thử dây chuyền OLED TV mới và kiểm chứng sản xuất hàng loạt.",
+            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi; tuân thủ an toàn lao động, bảo mật."
+          ]
+        },
+        {
+          "time": "2026",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "bullets": [
+            "Điều phối dự án gia công block tàu: tiến độ, khối lượng, nghiệm thu với đội hàn."
+          ]
+        }
+      ],
+      "skills": [
+        "Quản lý & đào tạo tổ",
+        "Phân công ca, kế hoạch",
+        "Kiểm soát chất lượng",
+        "Phân tích lỗi",
+        "Cân bằng chuyền",
+        "Cải tiến chi phí",
+        "MES / MAS / ECS",
+        "Excel báo cáo"
+      ],
+      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca"
+    },
+    {
+      "slug": "tro-ly-giam-doc",
+      "tag": "Ưu tiên",
+      "title": "Trợ lý Giám đốc / Trợ lý dự án / Trợ lý trưởng phòng",
+      "short": "Điều phối dự án block tàu · nhân sự · tài chính · tự xây công cụ quản lý",
+      "lead": "Trợ lý Giám đốc lo dự án, nhân sự, tài chính; nền tảng 9 năm quản lý sản xuất.",
+      "metrics": [
+        {
+          "v": "3 mảng",
+          "l": "dự án · nhân sự · tài chính"
+        },
+        {
+          "v": "4 ứng dụng",
+          "l": "quản lý nội bộ tự xây"
+        },
+        {
+          "v": "65 người",
+          "l": "từng quản lý trực tiếp"
+        },
+        {
+          "v": "2",
+          "l": "chứng chỉ kế toán 2026"
+        }
+      ],
+      "values": [
+        {
+          "icon": "flag",
+          "t": "Bám tiến độ",
+          "d": "Điều phối dự án block tàu đến nghiệm thu, bàn giao."
+        },
+        {
+          "icon": "doc",
+          "t": "Số liệu rõ ràng",
+          "d": "Khối lượng, chi phí, dòng tiền gọn trong một báo cáo."
+        },
+        {
+          "icon": "spark",
+          "t": "Tự số hóa công việc",
+          "d": "Tự xây 4 ứng dụng quản lý nội bộ thay Excel, giấy tờ."
+        }
+      ],
+      "match": [
+        {
+          "need": "Theo dõi tiến độ, đầu việc",
+          "have": "Điều phối dự án gia công block tàu: đơn vị hàn, tiến độ, nghiệm thu, bàn giao"
+        },
+        {
+          "need": "Tổng hợp số liệu, báo cáo",
+          "have": "Theo dõi khối lượng, đơn giá, chi phí từng block; báo cáo dòng tiền cho Giám đốc"
+        },
+        {
+          "need": "Hành chính, nhân sự",
+          "have": "Tuyển dụng, chấm công, hợp đồng lao động, BHXH, chính sách người lao động"
+        },
+        {
+          "need": "Tài chính, kế toán cơ bản",
+          "have": "Sổ sách, hóa đơn điện tử, tính lương; 2 chứng chỉ kế toán năm 2026"
+        },
+        {
+          "need": "Tin học văn phòng",
+          "have": "Microsoft 365; tự xây ứng dụng quản lý nội bộ bằng công cụ AI"
+        }
+      ],
+      "experience": [
+        {
+          "time": "2026",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH MB VH · Hải Phòng · gia công block tàu",
+          "bullets": [
+            "Quản lý dự án gia công lắp ráp block tàu: phối hợp đơn vị hàn đến nghiệm thu, bàn giao; theo dõi khối lượng, đơn giá, chi phí, tiến độ.",
+            "Hành chính – nhân sự: tuyển dụng, chấm công, hợp đồng lao động, BHXH.",
+            "Kế toán – tài chính: sổ sách, hóa đơn điện tử, tính lương, theo dõi dòng tiền."
+          ]
+        },
+        {
+          "time": "2023 – 2024",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH Mạnh Ba · Hải Phòng · cung ứng nhân sự đóng tàu",
+          "bullets": [
+            "Hỗ trợ điều hành, tuyển dụng và quản lý nguồn nhân sự sản xuất cho các dự án đóng tàu."
+          ]
+        },
+        {
+          "time": "2017 – 2026",
+          "role": "Công nhân → Tổ trưởng sản xuất",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý tổ tới 65 người vận hành dây chuyền TV OLED theo kế hoạch sản xuất.",
+            "Giảm 10% tact time, tỷ lệ lỗi 10% → 4%; Leader A 2023 – 2025."
+          ]
+        }
+      ],
+      "skills": [
+        "Điều phối dự án",
+        "Theo dõi tiến độ",
+        "Kiểm soát chi phí",
+        "Báo cáo quản trị",
+        "Hành chính – nhân sự",
+        "BHXH, tiền lương",
+        "Microsoft 365",
+        "Số hóa bằng AI"
+      ],
+      "ctaNote": "Hải Phòng · có thể bắt đầu sớm"
+    },
+    {
+      "slug": "giam-sat-san-xuat",
+      "tag": "",
+      "title": "Giám sát / Quản lý sản xuất",
+      "short": "Kế hoạch sản xuất · cải tiến tact time · báo cáo bằng số liệu",
+      "lead": "9 năm sản xuất tại LG Display VH, quản lý tới 65 người, thêm kinh nghiệm điều phối dự án.",
+      "metrics": [
+        {
+          "v": "9 năm",
+          "l": "sản xuất công nghiệp"
+        },
+        {
+          "v": "65 người",
+          "l": "quy mô tổ lớn nhất"
+        },
+        {
+          "v": "−10%",
+          "l": "tact time dây chuyền"
+        },
+        {
+          "v": "10% → 4%",
+          "l": "tỷ lệ lỗi"
+        }
+      ],
+      "values": [
+        {
+          "icon": "people",
+          "t": "Quản lý đội lớn",
+          "d": "Tổ 65 người, phân bổ người theo công đoạn và kế hoạch."
+        },
+        {
+          "icon": "chart",
+          "t": "Cải tiến có kết quả",
+          "d": "Lỗi 10% → 4%, tact time giảm 10%, giải cải tiến chi phí."
+        },
+        {
+          "icon": "doc",
+          "t": "Hiểu cả xưởng lẫn văn phòng",
+          "d": "Từng lo chi phí, tiến độ dự án ở vai trò Trợ lý Giám đốc."
+        }
+      ],
+      "match": [
+        {
+          "need": "Lập, theo dõi kế hoạch sản xuất",
+          "have": "Phân công, điều phối theo kế hoạch dây chuyền TV OLED; điều phối tiến độ dự án block tàu"
+        },
+        {
+          "need": "Quản lý nhân sự đông",
+          "have": "Quản lý tới 65 người; tuyển dụng, chấm công, BHXH ở vai trò Trợ lý Giám đốc"
+        },
+        {
+          "need": "Cải tiến năng suất, chất lượng",
+          "have": "Giảm khoảng 10% tact time, tỷ lệ lỗi 10% → 4%; Best Practice Cost Improvement 09/2024"
+        },
+        {
+          "need": "Báo cáo cho cấp trên",
+          "have": "Báo cáo sản xuất định kỳ trên MES / MAS / ECS; báo cáo chi phí, dòng tiền dự án"
+        }
+      ],
+      "experience": [
+        {
+          "time": "2021 – 2026",
+          "role": "Tổ trưởng sản xuất",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED theo kế hoạch.",
+            "Cải tiến quy trình: giảm khoảng 10% tact time, giảm tỷ lệ lỗi từ 10% xuống 4%.",
+            "Theo dõi sản xuất, chất lượng trên MES / MAS / ECS; lập báo cáo định kỳ."
+          ]
+        },
+        {
+          "time": "2026",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "bullets": [
+            "Quản lý dự án gia công block tàu: khối lượng, đơn giá, chi phí, tiến độ; nghiệm thu, bàn giao.",
+            "Tự xây ứng dụng Project Block, HR Portal thay cho Excel và giấy tờ."
+          ]
+        },
+        {
+          "time": "2017 – 2021",
+          "role": "Công nhân sản xuất → điều phối nhóm",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Lắp đặt, chạy thử dây chuyền mới và kiểm chứng sản xuất hàng loạt; được chuyên gia Hàn Quốc đào tạo."
+          ]
+        }
+      ],
+      "skills": [
+        "Kế hoạch sản xuất",
+        "Điều phối nhân sự",
+        "Cân bằng chuyền",
+        "Kiểm soát chất lượng",
+        "Cải tiến chi phí",
+        "MES / MAS / ECS",
+        "Báo cáo sản xuất",
+        "Số hóa quy trình"
+      ],
+      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca"
+    },
+    {
+      "slug": "hanh-chinh-nhan-su-ke-toan",
+      "tag": "",
+      "title": "Hành chính – Nhân sự – Kế toán nội bộ",
+      "short": "Chấm công, lương, BHXH · hóa đơn, sổ sách · 2 chứng chỉ kế toán",
+      "lead": "Đã làm hành chính – nhân sự và kế toán thực tế; 2 chứng chỉ kế toán năm 2026.",
+      "metrics": [
+        {
+          "v": "2",
+          "l": "chứng chỉ kế toán 2026"
+        },
+        {
+          "v": "65 người",
+          "l": "từng quản lý trực tiếp"
+        },
+        {
+          "v": "3 mảng",
+          "l": "HCNS · kế toán · dự án"
+        },
+        {
+          "v": "9 năm",
+          "l": "làm việc theo quy trình"
+        }
+      ],
+      "values": [
+        {
+          "icon": "people",
+          "t": "Làm được ngay",
+          "d": "Đã làm chấm công, lương, BHXH, hóa đơn ở doanh nghiệp thật."
+        },
+        {
+          "icon": "doc",
+          "t": "Có chứng chỉ kế toán",
+          "d": "Kế toán Tổng hợp (ĐH KTQD), Kế toán Doanh nghiệp."
+        },
+        {
+          "icon": "shield",
+          "t": "Cẩn thận, theo quy trình",
+          "d": "9 năm làm việc theo quy trình nhà máy Hàn Quốc."
+        }
+      ],
+      "match": [
+        {
+          "need": "Chấm công, tính lương, BHXH",
+          "have": "Đã làm tại MB VH; quen mẫu TK1-TS, D02-TS, giảm trừ gia cảnh TNCN"
+        },
+        {
+          "need": "Tuyển dụng, hợp đồng lao động",
+          "have": "Tuyển dụng, soạn và quản lý hợp đồng; cung ứng nhân sự đóng tàu 2023 – 2024"
+        },
+        {
+          "need": "Hóa đơn, sổ sách, thuế",
+          "have": "Hóa đơn điện tử, kê khai GTGT / TNDN / TNCN, MISA; 2 chứng chỉ kế toán"
+        },
+        {
+          "need": "Tin học văn phòng",
+          "have": "Excel, Word thành thạo; tự xây công cụ quản lý nội bộ"
+        }
+      ],
+      "experience": [
+        {
+          "time": "2026",
+          "role": "Trợ lý Giám đốc – phụ trách HCNS & kế toán",
+          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "bullets": [
+            "Tuyển dụng, chấm công, hợp đồng lao động, kê khai BHXH, tính lương.",
+            "Ghi chép sổ sách, quản lý hóa đơn điện tử đầu vào – đầu ra, kê khai thuế, theo dõi dòng tiền.",
+            "Tự xây HR Portal và ứng dụng kế toán nội bộ thay cho Excel rời rạc."
+          ]
+        },
+        {
+          "time": "2023 – 2024",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH Mạnh Ba · Hải Phòng · cung ứng nhân sự đóng tàu",
+          "bullets": [
+            "Tuyển dụng và quản lý nguồn nhân sự sản xuất cho các dự án đóng tàu."
+          ]
+        },
+        {
+          "time": "2017 – 2026",
+          "role": "Công nhân → Tổ trưởng sản xuất",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý, phân công, đào tạo tới 65 người; báo cáo sản xuất định kỳ.",
+            "Best Practice Cost Improvement 09/2024 nhờ cải tiến giảm chi phí và tỷ lệ lỗi."
+          ]
+        }
+      ],
+      "skills": [
+        "Chấm công, tiền lương",
+        "BHXH, hợp đồng lao động",
+        "Tuyển dụng",
+        "Hóa đơn điện tử",
+        "Kê khai thuế",
+        "MISA",
+        "Excel",
+        "Số hóa HCNS"
+      ],
+      "ctaNote": "Hải Phòng · làm toàn thời gian"
+    }
+  ],
+  "service": {
+    "slug": "dich-vu-ke-toan",
+    "title": "Dịch vụ kế toán nội bộ online",
+    "short": "Cho doanh nghiệp nhỏ, hộ kinh doanh: sổ thu chi, công nợ, lương – BHXH, báo cáo quản trị hằng tháng",
+    "lead": "Gửi chứng từ qua Zalo hoặc Google Drive, cuối tháng nhận sổ sách và báo cáo lãi lỗ.",
+    "jobs": [
+      {
+        "icon": "doc",
+        "t": "Sổ thu chi, công nợ",
+        "d": "Ghi chép thu chi, theo dõi công nợ khách hàng – nhà cung cấp, tồn kho đơn giản."
+      },
+      {
+        "icon": "people",
+        "t": "Lương & BHXH",
+        "d": "Bảng chấm công, bảng lương, tính BHXH, thuế TNCN cho người lao động."
+      },
+      {
+        "icon": "shield",
+        "t": "Hóa đơn đầu vào – đầu ra",
+        "d": "Tổng hợp, đối chiếu hóa đơn điện tử, cảnh báo hóa đơn sai sót."
+      },
+      {
+        "icon": "chart",
+        "t": "Báo cáo quản trị",
+        "d": "Báo cáo lãi lỗ, dòng tiền, chi phí theo tháng hoặc theo công trình, dự án."
+      },
+      {
+        "icon": "spark",
+        "t": "Dựng công cụ quản lý",
+        "d": "File Excel hoặc ứng dụng nhỏ để chủ doanh nghiệp tự xem số liệu mọi lúc."
+      },
+      {
+        "icon": "flag",
+        "t": "Chuẩn bị số liệu cho kế toán thuế",
+        "d": "Sắp xếp chứng từ, số liệu sạch để kế toán thuế / đại lý thuế quyết toán nhanh."
+      }
+    ],
+    "steps": [
+      {
+        "t": "Trao đổi",
+        "d": "Gọi hoặc nhắn Zalo, cho biết ngành nghề, số hóa đơn, số nhân sự mỗi tháng."
+      },
+      {
+        "t": "Báo giá",
+        "d": "Xem khối lượng, doanh thu thực tế rồi báo giá trọn gói theo tháng."
+      },
+      {
+        "t": "Gửi chứng từ",
+        "d": "Chụp ảnh hoặc gửi file qua Zalo, Google Drive – không cần đến văn phòng."
+      },
+      {
+        "t": "Nhận báo cáo",
+        "d": "Cuối tháng nhận sổ sách, bảng lương và báo cáo quản trị."
+      }
+    ],
+    "why": [
+      "Đã trực tiếp làm kế toán – nhân sự cho doanh nghiệp gia công tại Hải Phòng",
+      "Chứng chỉ Kế toán Tổng hợp (ĐH KTQD) và Kế toán Doanh nghiệp (CĐ KTCN HP)",
+      "Hiểu sản xuất, công trình – tính chi phí sát thực tế",
+      "Bảo mật số liệu, làm việc online linh hoạt"
+    ],
+    "scope": "Phạm vi: kế toán nội bộ và sổ sách quản trị. Việc ký báo cáo tài chính, nộp tờ khai thuế thay doanh nghiệp do kế toán thuế hoặc đại lý thuế của doanh nghiệp đảm nhận – tôi phối hợp chuẩn bị số liệu.",
+    "priceNote": "Báo giá sau khi xem khối lượng công việc và doanh thu thực tế.",
+    "sub": "Cho doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công"
+  }
+};

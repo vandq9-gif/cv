@@ -1,0 +1,156 @@
+/* cv.vandq.id.vn – giao diện "Thanh lịch" */
+:root{--bg:#f7f6f2;--soft:#e9eee8;--ink:#1f2a27;--accent:#3f6656;--gold:#b39364;--line:#e2e5df;--muted:#5d6763}
+body.tone-than{--bg:#f6f7f9;--soft:#e6ebf2;--ink:#1b2433;--accent:#2d4a6e;--line:#e1e5ec;--muted:#566070}
+body.tone-nau{--bg:#f9f6f1;--soft:#f0e7dc;--ink:#2b241f;--accent:#7d5236;--gold:#b08d57;--line:#e9e1d6;--muted:#6a5f56}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15.5px;line-height:1.65;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.serif{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;min-height:46px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.btn-pri{background:var(--accent);color:#fff}
+.btn-out{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+
+/* Thanh trên */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--accent);font-size:18px}
+.nav-r{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.nav-r a.lk{text-decoration:none;color:var(--muted)}
+.nav-r a.lk:hover{color:var(--accent)}
+.nav .btn{min-height:42px;padding:9px 18px}
+
+/* Đầu trang */
+.hero{background:var(--soft)}
+.hero-in{display:flex;gap:56px;align-items:center;flex-wrap:wrap;padding:52px 24px 104px}
+.hero-txt{flex:1 1 520px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{margin:0;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.sub{margin:-6px 0 0;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:600;color:var(--accent)}
+.lead{margin:0;font-size:1.13rem;max-width:580px;color:var(--muted)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.photo{flex:0 1 300px;position:relative;padding:0 16px 16px 0;margin:0 auto}
+.photo::before{content:"";position:absolute;top:16px;left:16px;right:0;bottom:0;border:1.5px solid var(--gold);border-radius:160px 160px 18px 18px}
+.photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:150px 150px 16px 16px;box-shadow:0 18px 40px rgba(20,30,30,.14)}
+
+/* Số liệu */
+main{display:flex;flex-direction:column;gap:64px;padding-bottom:64px}
+.metrics{margin-top:-60px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,30,30,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{padding:26px 28px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric b{display:block;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--accent);white-space:nowrap}
+.metric span{font-size:14px;color:var(--muted)}
+h2.sec{margin:0 0 18px;font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card b{font-size:18px}
+.card p{margin:0;color:var(--muted)}
+.ico{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Đối chiếu */
+.match{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:2fr 3fr;gap:18px;padding:18px 26px}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow.head{background:var(--soft);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 26px}
+.mrow .need{font-weight:600}
+.mrow .have{display:flex;gap:10px}
+.mrow .have svg{flex:none;width:20px;height:20px;margin-top:3px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kinh nghiệm */
+.two{display:flex;gap:40px;flex-wrap:wrap}
+.two>.main{flex:2 1 520px;min-width:0}
+.two>aside{flex:1 1 280px;display:flex;flex-direction:column;gap:18px;align-self:flex-start}
+.tl{border-left:2px solid var(--line);padding-left:26px;display:flex;flex-direction:column;gap:24px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job .when{font-size:13px;font-weight:600;color:var(--accent)}
+.job h3{margin:2px 0 0;font-size:17px}
+.job .org{color:var(--muted);font-size:14.5px}
+.job ul{margin:8px 0 0;padding-left:18px}
+.job li{margin:3px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.box b.t{font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.box small{color:var(--muted)}
+.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px}
+.more{font-size:14.5px;font-weight:600;color:var(--accent);text-decoration:none}
+
+/* Kêu gọi */
+.cta{border-radius:20px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:#fff;background:var(--accent)}
+.cta b{font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.25;display:block;font-weight:700}
+.cta span{opacity:.85}
+footer.ft{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Trang đầu */
+.pos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pos{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pos:hover{border-color:var(--accent);box-shadow:0 10px 24px rgba(20,30,30,.08);transform:translateY(-2px)}
+.pos .tag{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.pos b{font-size:19px;line-height:1.35}
+.pos span{color:var(--muted)}
+.pos .go{margin-top:6px;font-weight:600;color:var(--accent)}
+.pos.dark{background:var(--ink);color:#fff;border-color:var(--ink);grid-column:1/-1}
+.pos.dark span{color:rgba(255,255,255,.75)}.pos.dark .go{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;margin-bottom:10px}
+.step b{display:block}.step p{margin:4px 0 0;color:var(--muted)}
+.note{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:18px 22px;color:var(--muted)}
+
+@media (max-width:860px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .cards,.pos-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .mrow{grid-template-columns:1fr;gap:6px}
+  .mrow.head{display:none}
+  .hero-in{padding:32px 24px 92px;gap:32px}
+  .photo{flex-basis:230px;order:-1}
+  .cta{padding:30px 26px}
+}
+
+/* In / Lưu PDF: gọn 1–2 trang A4 */
+@media print{
+  @page{size:A4;margin:14mm 14mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.5}
+  .nav,.acts,.cta,footer.ft,.more,.no-print{display:none!important}
+  .hero{background:none}
+  .hero-in{padding:0 0 10px;gap:24px;flex-wrap:nowrap}
+  .hero h1{font-size:20pt}
+  .sub{font-size:13pt}
+  .lead{font-size:10.5pt}
+  .photo{flex:0 0 110px;padding:0}.photo::before{display:none}
+  .photo img{border-radius:8px;box-shadow:none}
+  main{gap:16px;padding:0}
+  .wrap{padding:0;max-width:none}
+  .metrics{margin-top:0;box-shadow:none;border:1px solid var(--line)}
+  .metric{padding:10px 14px}.metric b{font-size:16pt}
+  h2.sec{font-size:13pt;margin-bottom:8px}
+  .card,.box,.match{border-radius:8px;padding:12px;break-inside:avoid}
+  .card .ico{display:none}
+  .mrow{padding:8px 12px}
+  .job{break-inside:avoid}
+  a{text-decoration:none}
+  body{font-size:9.5pt;line-height:1.45}
+  main{gap:10px}
+  .photo{flex:0 0 88px}
+  .metric{padding:7px 12px}.metric b{font-size:14pt}
+  h2.sec{margin-bottom:5px;font-size:9pt}
+  .cards{gap:8px}.card{padding:9px 12px;gap:2px}.card b{font-size:10.5pt}
+  .mrow{padding:5px 12px}.mrow .have svg{width:14px;height:14px;margin-top:2px}
+  .two{gap:16px;flex-wrap:nowrap}.two>aside{flex:0 0 33%;gap:8px}
+  .tl{gap:10px;padding-left:18px}.job::before{left:-25px;width:9px;height:9px}
+  .box{padding:10px 12px;gap:5px}.chip{padding:2px 8px;font-size:8.5pt}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .metric+.metric{border-left:1px solid var(--line)!important;border-top:0!important}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .mrow{grid-template-columns:2fr 3fr!important;gap:12px!important}.mrow.head{display:grid!important}
+  .photo{order:2!important}
+}
