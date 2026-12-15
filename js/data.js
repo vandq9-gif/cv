@@ -43,7 +43,7 @@ const CV = {
       "tag": "Ưu tiên",
       "title": "Tổ trưởng sản xuất / Tổ trưởng chất lượng (QC)",
       "short": "9 năm dây chuyền TV OLED · quản lý tới 65 người · tỷ lệ lỗi 10% → 4%",
-      "lead": "9 năm tại LG Display VH: 3 năm Tổ phó, 6 năm Unit Leader (tổ trưởng sản xuất) dây chuyền TV OLED.",
+      "lead": "9 năm tại LG Display VH: setup line, Tổ phó kiêm tổ trưởng kiểm tra, rồi 5 năm Unit Leader dây chuyền TV OLED.",
       "metrics": [
         {
           "v": "9 năm",
@@ -75,18 +75,18 @@ const CV = {
         },
         {
           "icon": "flag",
-          "t": "Gắn bó, có lộ trình",
-          "d": "9 năm một công ty, từ Tổ phó lên Unit Leader quản lý 65 người."
+          "t": "Hiểu chuyền từ gốc",
+          "d": "Từ setup line, qua kiểm tra chất lượng, lên Unit Leader 65 người."
         }
       ],
       "match": [
         {
           "need": "Quản lý tổ, phân công ca",
-          "have": "Unit Leader (tổ trưởng) 2020 – 2026, quản lý tới 65 người, đào tạo người mới"
+          "have": "Unit Leader (tổ trưởng) 2021 – 2026, quản lý tới 65 người, đào tạo người mới"
         },
         {
           "need": "Kiểm soát chất lượng, giảm lỗi",
-          "have": "Tỷ lệ lỗi 10% → 4% nhờ phân tích lỗi lặp lại và chuẩn hóa thao tác tại chuyền"
+          "have": "Acting tổ trưởng kiểm tra 2018 – 2021; tỷ lệ lỗi 10% → 4% tại chuyền"
         },
         {
           "need": "Cải tiến năng suất, chi phí",
@@ -103,7 +103,15 @@ const CV = {
       ],
       "experience": [
         {
-          "time": "2020 – 2026",
+          "time": "2026",
+          "role": "Trợ lý Giám đốc",
+          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "bullets": [
+            "Điều phối dự án gia công block tàu: tiến độ, khối lượng, nghiệm thu với đội hàn."
+          ]
+        },
+        {
+          "time": "2021 – 2026",
           "role": "Unit Leader (Tổ trưởng sản xuất)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
@@ -113,21 +121,21 @@ const CV = {
           ]
         },
         {
-          "time": "2017 – 2020",
-          "role": "Tổ phó sản xuất",
+          "time": "2018 – 2021",
+          "role": "Tổ phó sản xuất (Acting tổ trưởng kiểm tra)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Hỗ trợ tổ trưởng điều hành chuyền, phân công và kèm cặp công nhân.",
-            "Tham gia lắp đặt, chạy thử dây chuyền OLED TV mới và kiểm chứng sản xuất hàng loạt.",
-            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động."
+            "Thay vai trò tổ trưởng công đoạn kiểm tra: theo dõi lỗi, xử lý hàng không đạt, báo cáo chất lượng."
           ]
         },
         {
-          "time": "2026",
-          "role": "Trợ lý Giám đốc",
-          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "time": "2017 – 2018",
+          "role": "Setup line – lắp đặt dây chuyền mới",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
-            "Điều phối dự án gia công block tàu: tiến độ, khối lượng, nghiệm thu với đội hàn."
+            "Lắp đặt, chạy thử dây chuyền TV OLED mới và kiểm chứng sản xuất hàng loạt.",
+            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động."
           ]
         }
       ],
@@ -218,20 +226,20 @@ const CV = {
           ]
         },
         {
+          "time": "2017 – 2026",
+          "role": "Setup line → Tổ phó → Unit Leader",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý tổ tới 65 người vận hành dây chuyền TV OLED theo kế hoạch sản xuất.",
+            "Giảm 10% tact time, tỷ lệ lỗi 10% → 4%; Leader A 2023 – 2025."
+          ]
+        },
+        {
           "time": "2023 – 2024",
           "role": "Trợ lý Giám đốc",
           "org": "Công ty TNHH Mạnh Ba · Hải Phòng · cung ứng nhân sự đóng tàu",
           "bullets": [
             "Hỗ trợ điều hành, tuyển dụng và quản lý nguồn nhân sự sản xuất cho các dự án đóng tàu."
-          ]
-        },
-        {
-          "time": "2017 – 2026",
-          "role": "Tổ phó → Unit Leader (Tổ trưởng sản xuất)",
-          "org": "Công ty TNHH LG Display VH · Hải Phòng",
-          "bullets": [
-            "Quản lý tổ tới 65 người vận hành dây chuyền TV OLED theo kế hoạch sản xuất.",
-            "Giảm 10% tact time, tỷ lệ lỗi 10% → 4%; Leader A 2023 – 2025."
           ]
         }
       ],
@@ -252,7 +260,7 @@ const CV = {
       "tag": "",
       "title": "Giám sát / Quản lý sản xuất",
       "short": "Kế hoạch sản xuất · cải tiến tact time · báo cáo bằng số liệu",
-      "lead": "9 năm tại LG Display VH (Tổ phó → Unit Leader), quản lý tới 65 người; thêm kinh nghiệm điều phối dự án.",
+      "lead": "9 năm tại LG Display VH (setup line → Tổ phó → Unit Leader), quản lý tới 65 người; thêm kinh nghiệm điều phối dự án.",
       "metrics": [
         {
           "v": "9 năm",
@@ -308,16 +316,6 @@ const CV = {
       ],
       "experience": [
         {
-          "time": "2020 – 2026",
-          "role": "Unit Leader (Tổ trưởng sản xuất)",
-          "org": "Công ty TNHH LG Display VH · Hải Phòng",
-          "bullets": [
-            "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED theo kế hoạch.",
-            "Cải tiến quy trình: giảm khoảng 10% tact time, giảm tỷ lệ lỗi từ 10% xuống 4%.",
-            "Theo dõi sản xuất, chất lượng trên MES / MAS / ECS; lập báo cáo định kỳ."
-          ]
-        },
-        {
           "time": "2026",
           "role": "Trợ lý Giám đốc",
           "org": "Công ty TNHH MB VH · Hải Phòng",
@@ -327,12 +325,30 @@ const CV = {
           ]
         },
         {
-          "time": "2017 – 2020",
-          "role": "Tổ phó sản xuất",
+          "time": "2021 – 2026",
+          "role": "Unit Leader (Tổ trưởng sản xuất)",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED theo kế hoạch.",
+            "Cải tiến quy trình: giảm khoảng 10% tact time, giảm tỷ lệ lỗi từ 10% xuống 4%.",
+            "Theo dõi sản xuất, chất lượng trên MES / MAS / ECS; lập báo cáo định kỳ."
+          ]
+        },
+        {
+          "time": "2018 – 2021",
+          "role": "Tổ phó sản xuất (Acting tổ trưởng kiểm tra)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Hỗ trợ tổ trưởng điều hành chuyền, phân công và kèm cặp công nhân.",
-            "Tham gia lắp đặt, chạy thử dây chuyền OLED TV mới và kiểm chứng sản xuất hàng loạt.",
+            "Thay vai trò tổ trưởng công đoạn kiểm tra: theo dõi lỗi, xử lý hàng không đạt, báo cáo chất lượng."
+          ]
+        },
+        {
+          "time": "2017 – 2018",
+          "role": "Setup line – lắp đặt dây chuyền mới",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Lắp đặt, chạy thử dây chuyền TV OLED mới và kiểm chứng sản xuất hàng loạt.",
             "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động."
           ]
         }
@@ -420,20 +436,20 @@ const CV = {
           ]
         },
         {
+          "time": "2017 – 2026",
+          "role": "Setup line → Tổ phó → Unit Leader",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Quản lý, phân công, đào tạo tới 65 người; báo cáo sản xuất định kỳ.",
+            "Best Practice Cost Improvement 09/2024 nhờ cải tiến giảm chi phí và tỷ lệ lỗi."
+          ]
+        },
+        {
           "time": "2023 – 2024",
           "role": "Trợ lý Giám đốc",
           "org": "Công ty TNHH Mạnh Ba · Hải Phòng · cung ứng nhân sự đóng tàu",
           "bullets": [
             "Tuyển dụng và quản lý nguồn nhân sự sản xuất cho các dự án đóng tàu."
-          ]
-        },
-        {
-          "time": "2017 – 2026",
-          "role": "Tổ phó → Unit Leader (Tổ trưởng sản xuất)",
-          "org": "Công ty TNHH LG Display VH · Hải Phòng",
-          "bullets": [
-            "Quản lý, phân công, đào tạo tới 65 người; báo cáo sản xuất định kỳ.",
-            "Best Practice Cost Improvement 09/2024 nhờ cải tiến giảm chi phí và tỷ lệ lỗi."
           ]
         }
       ],
