@@ -62,17 +62,54 @@
   } else if (page === "service") {
     const S = CV.service;
     document.title = `${S.title} – ${P.name}`;
-    html = nav(false) + hero("Dịch vụ", S.title, S.sub, S.lead,
-      `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Liên hệ báo giá qua Zalo</a><a class="btn btn-out" href="tel:${esc(P.phone)}">Gọi ${phoneFmt(P.phone)}</a>`) +
-      `<div class="wrap"><main style="padding-top:8px">${cards("Nhận làm", S.jobs)}
-      <section><h2 class="sec">Quy trình</h2><div class="steps">${S.steps.map(s => `<div class="step"><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div>`).join("")}</div></section>
-      <section class="two"><div class="main"><h2 class="sec">Vì sao chọn tôi</h2><div class="match">${S.why.map(w => `<div class="mrow" style="grid-template-columns:1fr"><span class="have">${check}<span>${esc(w)}</span></span></div>`).join("")}</div></div>
-      <aside><div class="box"><b class="t">Phí dịch vụ</b><p style="margin:0">Liên hệ báo giá. ${esc(S.priceNote)}</p></div><div class="note">${esc(S.scope)}</div></aside></section>
-      <section class="cta"><div><b>Liên hệ báo giá</b><span>Cho biết ngành nghề, số hóa đơn và số nhân sự mỗi tháng.</span></div>
-      <div class="acts" style="margin:0"><a class="btn btn-light" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo ${phoneFmt(P.zalo)}</a><a class="btn btn-ghost" href="mailto:${esc(P.email)}?subject=Báo giá kế toán nội bộ">${esc(P.email)}</a></div></section>
+    document.body.classList.add("svc");
+    const badges = (S.badges || []).map((t, i) => `<span class="fbadge fb${i}">${check}${esc(t)}</span>`).join("");
+    const apps = S.apps || [];
+    const tabs = apps.map((a, i) => `<button type="button" class="app-tab${i ? "" : " on"}" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.tag)}</span><i class="bar"></i></button>`).join("");
+    const panes = apps.map((a, i) => `<div class="app-pane${i ? "" : " on"}" data-i="${i}">
+      <div class="shot"><div class="shot-top"><i></i><i></i><i></i><span>${esc(a.name)} · dữ liệu mẫu</span></div><img src="${root}${esc(a.img)}" alt="Ảnh chụp ${esc(a.name)} (dữ liệu mẫu)" loading="lazy"></div>
+      <div class="ba"><div class="ba-b"><small>Trước</small><p>${esc(a.before)}</p></div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-a"><small>Sau khi dùng</small><p>${esc(a.after)}</p></div></div>
+      <div class="app-pts">${a.points.map(x => `<span>${check}${esc(x)}</span>`).join("")}<em>${esc(a.status)}</em></div></div>`).join("");
+    html = nav(false) + `<header class="hero cover svc-hero" style="--cover:url('${root}${esc(CV.cover)}')"><div class="wrap hero-in">
+      <div class="hero-txt"><span class="eyebrow rv">Dịch vụ cho doanh nghiệp nhỏ</span><h1 class="rv">${esc(S.title)}</h1><p class="sub rv">${esc(S.sub)}</p><p class="lead rv">${esc(S.lead)}</p>
+      <div class="acts rv"><a class="btn btn-pri pulse" href="${zalo}" target="_blank" rel="noopener">Liên hệ báo giá qua Zalo</a><a class="btn btn-out" href="#cong-cu">Xem công cụ tôi xây</a></div></div>
+      <div class="svc-vis rv"><img src="${root}${esc(apps[0] ? apps[0].img : P.photo)}" alt="" class="svc-shot"><div class="svc-badges">${badges}</div></div>
+    </div></header>
+    <div class="wrap"><main>
+      <section class="metrics rv">${(S.highlights || []).map(m => `<div class="metric"><b data-count="${esc(m.v)}">${esc(m.v)}</b><span>${esc(m.l)}</span></div>`).join("")}</section>
+      <section><h2 class="sec rv">Nhận làm</h2><div class="cards">${S.jobs.map((v, i) => `<div class="card rv" style="--d:${i * 70}ms">${ico(v.icon)}<b>${esc(v.t)}</b><p>${esc(v.d)}</p></div>`).join("")}</div></section>
+      <section id="cong-cu"><h2 class="sec rv">Công cụ quản lý tôi tự xây – doanh nghiệp được dùng kèm</h2>
+        <div class="apps rv"><div class="app-tabs" role="tablist">${tabs}</div><div class="app-panes">${panes}</div></div>
+        <p class="hint rv">Ảnh chụp dùng dữ liệu mẫu. Mỗi doanh nghiệp được điều chỉnh công cụ theo cách làm việc riêng.</p></section>
+      <section><h2 class="sec rv">Hợp tác với tôi, doanh nghiệp nhận được</h2><div class="gains">${(S.gains || []).map((g, i) => `<div class="gain rv" style="--d:${i * 80}ms">${ico(g.icon)}<div><b>${esc(g.t)}</b><p>${esc(g.d)}</p></div></div>`).join("")}</div></section>
+      <section><h2 class="sec rv">Quy trình</h2><div class="steps flow">${S.steps.map((s, i) => `<div class="step rv" style="--d:${i * 120}ms"><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div>`).join("")}</div></section>
+      <section class="two"><div class="main"><h2 class="sec rv">Vì sao chọn tôi</h2><div class="match rv">${S.why.map(w => `<div class="mrow" style="grid-template-columns:1fr"><span class="have">${check}<span>${esc(w)}</span></span></div>`).join("")}</div></div>
+      <aside class="rv"><div class="box"><b class="t">Phí dịch vụ</b><p style="margin:0">Liên hệ báo giá. ${esc(S.priceNote)}</p></div><div class="note">${esc(S.scope)}</div></aside></section>
+      <section class="cta rv"><div><b>Liên hệ báo giá</b><span>Cho biết ngành nghề, số hóa đơn và số nhân sự mỗi tháng.</span></div>
+      <div class="acts" style="margin:0"><a class="btn btn-light pulse" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo ${phoneFmt(P.zalo)}</a><a class="btn btn-ghost" href="mailto:${esc(P.email)}?subject=Báo giá kế toán nội bộ">${esc(P.email)}</a></div></section>
       ${foot()}</main></div>`;
   }
   document.getElementById("app").innerHTML = html;
+  /* Hiệu ứng: hiện dần khi cuộn, đếm số, đổi ứng dụng */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rvs = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) rvs.forEach(e => e.classList.add("in"));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }); rvs.forEach(e => io.observe(e)); }
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const m = el.dataset.count.match(/^(\d+)(.*)$/); if (!m || reduce) return;
+    const n = +m[1], suf = m[2]; let t0 = null; el.textContent = "0" + suf;
+    const run = ts => { t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(run); };
+    const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { requestAnimationFrame(run); io2.disconnect(); } }); io2.observe(el);
+  });
+  const tabsEl = document.querySelectorAll(".app-tab");
+  if (tabsEl.length) {
+    let cur = 0, timer = null;
+    const show = i => { cur = i; document.querySelectorAll(".app-tab,.app-pane").forEach(x => x.classList.toggle("on", +x.dataset.i === i)); };
+    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % tabsEl.length), 7000); };
+    tabsEl.forEach(t => t.addEventListener("click", () => { show(+t.dataset.i); auto(); }));
+    const box = document.querySelector(".apps"); box.addEventListener("mouseenter", () => { clearInterval(timer); box.classList.add("hold"); }); box.addEventListener("mouseleave", () => { box.classList.remove("hold"); auto(); });
+    auto();
+  }
   document.querySelectorAll("[data-pdf]").forEach(b => b.addEventListener("click", () => {
     if (window.CVP) window.CVP.open(); else window.print();
   }));

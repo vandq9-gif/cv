@@ -529,7 +529,110 @@ const CV = {
     ],
     "scope": "Phạm vi: kế toán nội bộ và sổ sách quản trị. Việc ký báo cáo tài chính, nộp tờ khai thuế thay doanh nghiệp do kế toán thuế hoặc đại lý thuế của doanh nghiệp đảm nhận – tôi phối hợp chuẩn bị số liệu.",
     "priceNote": "Báo giá sau khi xem khối lượng công việc và doanh thu thực tế.",
-    "sub": "Cho doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công"
+    "sub": "Cho doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công",
+    "badges": [
+      "Lương tháng này · đã tính xong",
+      "Hóa đơn đầu vào · đã đối chiếu",
+      "Báo cáo lãi lỗ · đã gửi"
+    ],
+    "highlights": [
+      {
+        "v": "4",
+        "l": "ứng dụng quản lý tự xây"
+      },
+      {
+        "v": "TT133",
+        "l": "sổ sách đúng chế độ"
+      },
+      {
+        "v": "2",
+        "l": "chứng chỉ kế toán 2026"
+      },
+      {
+        "v": "100%",
+        "l": "làm việc online"
+      }
+    ],
+    "apps": [
+      {
+        "id": "hr-portal",
+        "name": "HR Portal",
+        "tag": "Nhân sự – Tiền lương",
+        "img": "images/apps/hr-portal.jpg",
+        "before": "Hồ sơ, chấm công, lương, BHXH nằm rải rác ở Excel và giấy tờ; cuối tháng mất nhiều ngày để tính lương.",
+        "after": "Chấm công xong là có bảng lương: tự tính BHXH, giảm trừ gia cảnh, thuế TNCN; nhắc hợp đồng sắp hết hạn.",
+        "points": [
+          "Hồ sơ, hợp đồng tự sinh theo mẫu",
+          "Bảng lương tự tính BHXH, thuế TNCN",
+          "Xuất Excel, PowerPoint báo cáo"
+        ],
+        "status": "Đang dùng thực tế"
+      },
+      {
+        "id": "project-block",
+        "name": "Project Block",
+        "tag": "Lãi lỗ theo công trình",
+        "img": "images/apps/project-block.jpg",
+        "before": "Mỗi công trình có khối lượng, đơn giá, tạm ứng, khoán và hàng chục biên bản; dễ sót, khó biết lãi lỗ.",
+        "after": "Một màn hình thấy doanh thu – chi phí – lợi nhuận từng công trình, công nợ và hồ sơ còn thiếu.",
+        "points": [
+          "Dashboard lãi lỗ từng công trình",
+          "Sổ tạm ứng, công nợ khách hàng – tổ đội",
+          "Nhắc biên bản còn thiếu"
+        ],
+        "status": "Đang dùng thực tế"
+      },
+      {
+        "id": "ke-toan",
+        "name": "Kế toán nội bộ",
+        "tag": "Sổ sách TT133",
+        "img": "images/apps/ke-toan.jpg",
+        "before": "Phần mềm thương mại nặng, không nối được với dữ liệu nhân sự và dự án; chủ doanh nghiệp khó đọc báo cáo.",
+        "after": "Phiếu thu chi, sổ cái, cân đối phát sinh theo TT133; báo cáo kết quả kinh doanh, chỉ số tài chính trực quan.",
+        "points": [
+          "Hệ thống tài khoản TT133",
+          "Báo cáo KQKD, dòng tiền trực quan",
+          "Đồng bộ với HR Portal, Project Block"
+        ],
+        "status": "Đang dùng thực tế"
+      },
+      {
+        "id": "van-phong-ao",
+        "name": "Văn phòng ảo",
+        "tag": "Giao việc & nhắc lịch",
+        "img": "images/apps/van-phong-ao.jpg",
+        "before": "Một người phải lo việc của nhiều phòng ban, đầu việc dễ trôi, không ai nhắc.",
+        "after": "Giao việc, theo dõi trạng thái, duyệt kết quả; bản tin sáng và nhắc lịch cho chủ doanh nghiệp.",
+        "points": [
+          "Giao việc – duyệt – yêu cầu sửa",
+          "Bản tin sáng, nhắc lịch",
+          "Sổ tay công ty dùng chung"
+        ],
+        "status": "Thử nghiệm"
+      }
+    ],
+    "gains": [
+      {
+        "icon": "doc",
+        "t": "Sổ sách gọn mỗi tháng",
+        "d": "Thu chi, công nợ, hóa đơn được cập nhật đều, không dồn cuối năm."
+      },
+      {
+        "icon": "chart",
+        "t": "Biết lãi lỗ thật",
+        "d": "Báo cáo dễ hiểu theo tháng, theo công trình, theo đơn hàng."
+      },
+      {
+        "icon": "spark",
+        "t": "Công cụ riêng cho doanh nghiệp",
+        "d": "Dựng bảng theo dõi hoặc ứng dụng nhỏ đúng cách anh chị làm việc."
+      },
+      {
+        "icon": "shield",
+        "t": "Số liệu được giữ kín",
+        "d": "Chỉ dùng cho công việc được giao, bàn giao đầy đủ khi kết thúc."
+      }
+    ]
   },
   "cover": "images/cover.jpg"
 };
