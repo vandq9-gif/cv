@@ -1,6 +1,7 @@
 /* Đếm lượt xem & lượt bấm (GoatCounter: vandq.goatcounter.com) */
 (function () {
-  if (/\/admin\//.test(location.pathname)) return;
+  // Không đếm khi xem thử trong trang quản trị, khung nhúng hoặc máy thử
+  if (/\/admin\//.test(location.pathname) || window.top !== window || !/^https?:$/.test(location.protocol)) { window.goatcounter = { no_onload: true, no_events: true }; return; }
   const q = new URLSearchParams(location.search);
   const ref = q.get("ref") || q.get("utm_source");
   window.goatcounter = {
