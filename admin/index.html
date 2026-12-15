@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản trị – cv.vandq.id.vn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14.5px;color:#1f2a27;background:#f3f4f2;height:100vh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#1f2a27;color:#fff;flex-wrap:wrap}
+header.top b{font-size:15px}
+header.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dad7;background:#fff;color:#1f2a27;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;min-height:38px}
+.btn:hover{border-color:#3f6656}
+.btn.pri{background:#3f6656;border-color:#3f6656;color:#fff}
+.btn.bad{color:#b3261e}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+header.top .btn{border-color:transparent}
+#pend{background:#d8bd8c;color:#1f2a27;border-radius:999px;padding:1px 8px;font-size:12.5px;margin-left:4px}
+.wrapx{flex:1;display:flex;min-height:0}
+nav.side{flex:0 0 210px;background:#fff;border-right:1px solid #e2e5df;padding:12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+nav.side button{text-align:left;border:0;background:none;padding:10px 12px;border-radius:9px;font:inherit;cursor:pointer;color:#1f2a27}
+nav.side button.on{background:#e9eee8;font-weight:700;color:#3f6656}
+nav.side .grp{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7a837f;margin:10px 12px 2px}
+main#main{flex:1 1 560px;overflow:auto;padding:20px 24px 80px;min-width:0}
+#prevwrap{flex:1 1 520px;border-left:1px solid #e2e5df;display:flex;flex-direction:column;background:#e9ebea;min-width:0}
+#prevbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #e2e5df;font-size:13px}
+#prevbar .sp{flex:1}
+#prev{flex:1;border:0;width:100%;background:#fff}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#5d6763;margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 16px rgba(20,30,30,.06);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.f>label{font-size:12.5px;font-weight:600;color:#4c5552}
+.f .hint{font-size:12px;color:#7a837f}
+input[type=text],input[type=password],textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid #d5dad7;border-radius:8px;background:#fff;color:inherit}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #3f665633;border-color:#3f6656}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid #e2e5df;border-radius:12px;padding:12px 12px 2px;background:#fbfcfb;position:relative}
+.item .ops{display:flex;gap:4px;justify-content:flex-end;margin:-4px 0 6px}
+.item .ops .ttl::first-letter{text-transform:uppercase}
+.item .ops .ttl{display:block;flex:1;font-weight:700;font-size:13px;color:#3f6656;align-self:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.img{display:flex;gap:10px;align-items:center}
+.img img{width:120px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e2e5df;background:#eee}
+.img .path{font-size:12px;color:#7a837f;word-break:break-all;flex:1}
+.poslist{display:flex;flex-direction:column;gap:8px}
+.posrow{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 16px rgba(20,30,30,.06)}
+.posrow b{flex:1}
+.posrow small{color:#7a837f;display:block;font-weight:400}
+.note{background:#fff8e6;border:1px solid #f1d08a;border-radius:10px;padding:10px 12px;margin:8px 0}
+.ok{background:#e9f6ee;border:1px solid #a9d7b7;border-radius:10px;padding:10px 12px}
+.err{background:#fdecea;border:1px solid #f0a59d;border-radius:10px;padding:10px 12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2a27;color:#fff;padding:10px 18px;border-radius:999px;z-index:200;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:150;padding:16px}
+.modal .box{background:#fff;border-radius:16px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+ol.steps li{margin:6px 0}
+code{background:#eef1ef;padding:1px 6px;border-radius:5px}
+@media (max-width:1100px){#prevwrap{display:none}#prevwrap.show{display:flex;position:fixed;inset:56px 0 0 0;z-index:90}}
+@media (max-width:720px){nav.side{flex-basis:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #e2e5df}.wrapx{flex-direction:column}nav.side .grp{display:none}nav.side button{white-space:nowrap}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>⚙️ Quản trị web CV</b><span style="opacity:.7">cv.vandq.id.vn</span>
+  <span class="sp"></span>
+  <a class="btn sm" href="../" target="_blank">Mở web ↗</a>
+  <button class="btn sm" id="btn-prev">👁 Xem thử</button>
+  <button class="btn sm" id="btn-discard">↺ Bỏ thay đổi</button>
+  <button class="btn sm pri" id="btn-publish" disabled>🚀 Xuất bản <span id="pend">0</span></button>
+</header>
+<div class="wrapx">
+  <nav class="side" id="side">
+    <div class="grp">Bắt đầu</div>
+    <button data-tab="connect">🔑 Kết nối GitHub</button>
+    <div class="grp">Nội dung</div>
+    <button data-tab="info">👤 Thông tin chung</button>
+    <button data-tab="edu">🎓 Học vấn, giải thưởng</button>
+    <button data-tab="positions">📄 Vị trí ứng tuyển</button>
+    <button data-tab="service">💼 Dịch vụ kế toán</button>
+    <div class="grp">Khác</div>
+    <button data-tab="help">❓ Hướng dẫn</button>
+  </nav>
+  <main id="main"></main>
+  <div id="prevwrap"><div id="prevbar"><span>Xem thử:</span><select id="prev-page"></select><span class="sp"></span><button class="btn sm" id="prev-mobile">📱</button><button class="btn sm" id="prev-close">✕</button></div><iframe id="prev" title="Xem thử"></iframe></div>
+</div>
+<script>
+(function () {
+"use strict";
+const REPO = "vandq9-gif/cv", BRANCH = "main", API = "https://api.github.com";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const h = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const toast = (m, ms = 2600) => { const t = h(`<div class="toast">${esc(m)}</div>`); document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
+const token = () => localStorage.getItem("cv_adm_token") || "";
+function ask(msg, input, def) {
+  return new Promise(res => {
+    const m = h(`<div class="modal"><div class="box" style="max-width:440px"><p style="white-space:pre-line;font-weight:600;margin-top:0">${esc(msg)}</p>${input ? `<input type="text">` : ""}<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-n>Hủy</button><button class="btn pri" data-y>Đồng ý</button></div></div></div>`);
+    document.body.appendChild(m); const inp = $("input", m); if (inp) { inp.value = def || ""; setTimeout(() => inp.focus(), 30); }
+    const end = v => { m.remove(); res(v); };
+    $("[data-y]", m).onclick = () => end(input ? inp.value : true); $("[data-n]", m).onclick = () => end(input ? null : false);
+  });
+}
+
+/* ---------- GitHub ---------- */
+async function gh(path, opt = {}) {
+  const headers = { Authorization: "Bearer " + token(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (opt.body) headers["Content-Type"] = "application/json";
+  const r = await fetch(API + path, { ...opt, headers, cache: "no-store" });
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message; } catch (e) {} throw new Error(`GitHub ${r.status}: ${m || r.statusText}`); }
+  return r.status === 204 ? null : r.json();
+}
+const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+/* ---------- Dữ liệu ---------- */
+let D = null, ORIG_SLUGS = [], DIRTY = false;
+const IMG = {};   // path -> {b64, url}
+async function loadData() {
+  let txt;
+  if (token()) {
+    try { const f = await gh(`/repos/${REPO}/contents/js/data.js?ref=${BRANCH}`); txt = b64ToText(f.content); } catch (e) { toast("Không đọc được từ GitHub, dùng bản trên web."); }
+  }
+  if (!txt) txt = await (await fetch("../js/data.js?t=" + Date.now(), { cache: "no-store" })).text();
+  D = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+  ORIG_SLUGS = D.positions.map(p => p.slug).concat([D.service.slug]);
+  DIRTY = false; for (const k in IMG) delete IMG[k]; upd();
+}
+function upd() { const n = (DIRTY ? 1 : 0) + Object.keys(IMG).length; $("#pend").textContent = n; $("#btn-publish").disabled = !n; }
+function changed() { DIRTY = true; upd(); schedulePreview(); }
+addEventListener("beforeunload", e => { if (DIRTY) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Ảnh ---------- */
+function pickImage(maxW = 1600) {
+  return new Promise(res => {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return res(null);
+      const img = new Image(); img.onload = () => {
+        const k = Math.min(1, maxW / img.width), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const url = c.toDataURL("image/jpeg", 0.86);
+        const name = f.name.replace(/\.[^.]+$/, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 40) || "anh";
+        const path = `images/uploads/${Date.now().toString(36)}-${name}.jpg`;
+        IMG[path] = { b64: url.split(",")[1], url }; upd(); res(path);
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    inp.click();
+  });
+}
+const imgSrc = p => IMG[p] ? IMG[p].url : "../" + p;
+
+/* ---------- Bộ dựng biểu mẫu ---------- */
+const ICONS = { people: "👥 Con người", shield: "🛡 Chất lượng", chart: "📈 Biểu đồ", flag: "🚩 Mục tiêu", doc: "📄 Giấy tờ", spark: "✨ Số hóa" };
+const F = {
+  text: (l, o = {}) => ({ t: "text", l, ...o }), area: (l, o = {}) => ({ t: "area", l, ...o }),
+  lines: (l, o = {}) => ({ t: "lines", l, ...o }), sel: (l, opts, o = {}) => ({ t: "sel", l, opts, ...o }),
+  image: (l, o = {}) => ({ t: "image", l, ...o }), list: (l, item, o = {}) => ({ t: "list", l, item, ...o })
+};
+function field(key, sc, obj) {
+  const w = h(`<div class="f"><label>${esc(sc.l)}</label></div>`);
+  if (sc.hint) w.appendChild(h(`<span class="hint">${esc(sc.hint)}</span>`));
+  const set = v => { obj[key] = v; changed(); };
+  if (sc.t === "text") { const i = h(`<input type="text">`); i.value = obj[key] ?? ""; if (sc.ro) i.readOnly = true; i.oninput = () => set(i.value); w.appendChild(i); }
+  else if (sc.t === "area") { const i = h(`<textarea></textarea>`); i.value = obj[key] ?? ""; i.rows = sc.rows || 3; i.oninput = () => set(i.value); w.appendChild(i); }
+  else if (sc.t === "lines") { const i = h(`<textarea></textarea>`); i.value = (obj[key] || []).join("\n"); i.rows = Math.max(3, (obj[key] || []).length + 1); i.oninput = () => set(i.value.split("\n").map(s => s.trim()).filter(Boolean)); w.appendChild(i); w.appendChild(h(`<span class="hint">Mỗi dòng một ý.</span>`)); }
+  else if (sc.t === "sel") { const i = h(`<select>${Object.entries(sc.opts).map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`); i.value = obj[key] ?? Object.keys(sc.opts)[0]; i.onchange = () => set(i.value); w.appendChild(i); }
+  else if (sc.t === "image") {
+    const r = h(`<div class="img"><img alt=""><span class="path"></span><button class="btn sm" type="button">⬆ Đổi ảnh</button></div>`);
+    const draw = () => { $("img", r).src = obj[key] ? imgSrc(obj[key]) : ""; $(".path", r).textContent = obj[key] || "(chưa có ảnh)"; };
+    $("button", r).onclick = async () => { const p = await pickImage(sc.max || 1600); if (p) { set(p); draw(); } };
+    draw(); w.appendChild(r);
+  }
+  else if (sc.t === "list") {
+    obj[key] = obj[key] || [];
+    const box = h(`<div class="list"></div>`), add = h(`<button class="btn sm" type="button">＋ Thêm ${esc(sc.one || "mục")}</button>`);
+    const draw = () => {
+      box.innerHTML = "";
+      obj[key].forEach((it, i) => {
+        const el = h(`<div class="item"><div class="ops"><span class="ttl">${esc(sc.one || "Mục")} ${i + 1}</span><button class="btn sm" data-o="up" title="Lên">↑</button><button class="btn sm" data-o="dn" title="Xuống">↓</button><button class="btn sm bad" data-o="rm" title="Xóa">✕</button></div><div class="${sc.cols ? "grid2" : ""}"></div></div>`);
+        const g = $("div:last-child", el);
+        Object.entries(sc.item).forEach(([k, s]) => g.appendChild(field(k, s, it)));
+        $$("[data-o]", el).forEach(b => b.onclick = async () => {
+          const a = obj[key], o = b.dataset.o;
+          if (o === "up" && i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]];
+          else if (o === "dn" && i < a.length - 1) [a[i + 1], a[i]] = [a[i], a[i + 1]];
+          else if (o === "rm") { if (!await ask(`Xóa ${sc.one || "mục"} ${i + 1}?`)) return; a.splice(i, 1); }
+          else return;
+          changed(); draw();
+        });
+        box.appendChild(el);
+      });
+    };
+    add.onclick = () => { const n = {}; Object.entries(sc.item).forEach(([k, s]) => n[k] = s.t === "lines" ? [] : s.t === "sel" ? Object.keys(s.opts)[0] : ""); obj[key].push(n); changed(); draw(); };
+    draw(); w.appendChild(box); w.appendChild(add);
+  }
+  return w;
+}
+function form(title, schema, obj, sub) {
+  const c = h(`<div class="card"><h3>${esc(title)}</h3>${sub ? `<p class="sub" style="margin:-4px 0 10px">${esc(sub)}</p>` : ""}</div>`);
+  Object.entries(schema).forEach(([k, s]) => c.appendChild(field(k, s, obj)));
+  return c;
+}
+
+/* ---------- Lược đồ nội dung ---------- */
+const SC_PERSON = {
+  name: F.text("Họ tên"), intro: F.area("Giới thiệu ngắn (trang đầu)"), area: F.text("Khu vực"),
+  phone: F.text("Số điện thoại"), zalo: F.text("Số Zalo"), email: F.text("Email"),
+  fullProfile: F.text("Link hồ sơ đầy đủ"), certLink: F.text("Link xem bản chụp chứng chỉ"),
+  photo: F.image("Ảnh chân dung", { max: 900 })
+};
+const SC_LOOK = { tone: F.sel("Tông màu web", { reu: "Xanh rêu", than: "Xanh than", nau: "Nâu ấm" }), cover: F.image("Ảnh bìa đầu trang", { max: 2000 }) };
+const SC_EDU = { education: F.list("Học vấn & chứng chỉ", { title: F.text("Tên"), org: F.text("Trường / nơi cấp"), time: F.text("Thời gian") }, { one: "bằng cấp" }), awards: F.lines("Giải thưởng"), languages: F.lines("Ngoại ngữ") };
+const SC_POS = {
+  title: F.text("Tên vị trí"), tag: F.text("Nhãn nhỏ", { hint: "Ví dụ: Ưu tiên. Để trống nếu không cần." }),
+  short: F.text("Mô tả ngắn ở trang đầu"), lead: F.area("Giới thiệu 1 câu (dưới tên vị trí)"),
+  metrics: F.list("4 con số nổi bật", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
+  values: F.list("Điểm mạnh", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề ngắn"), d: F.area("Bằng chứng (1 dòng)", { rows: 2 }) }, { one: "điểm mạnh" }),
+  match: F.list("Đáp ứng yêu cầu", { need: F.text("Yêu cầu"), have: F.area("Kinh nghiệm thực tế", { rows: 2 }) }, { one: "dòng" }),
+  experience: F.list("Kinh nghiệm", { time: F.text("Thời gian"), role: F.text("Chức danh"), org: F.text("Công ty"), bullets: F.lines("Việc đã làm") }, { one: "công việc" }),
+  skills: F.lines("Kỹ năng"), ctaNote: F.text("Dòng chữ ở khối liên hệ cuối trang")
+};
+const SC_SVC = {
+  title: F.text("Tên dịch vụ"), sub: F.text("Dòng phụ"), lead: F.area("Giới thiệu"),
+  badges: F.lines("Nhãn nổi trên ảnh đầu trang"),
+  highlights: F.list("Dải số liệu", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
+  jobs: F.list("Nhận làm", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề"), d: F.area("Mô tả", { rows: 2 }) }, { one: "việc" }),
+  apps: F.list("Công cụ quản lý tự xây", { name: F.text("Tên"), tag: F.text("Nhãn"), status: F.text("Trạng thái"), img: F.image("Ảnh chụp màn hình"), before: F.area("Trước", { rows: 2 }), after: F.area("Sau khi dùng", { rows: 2 }), points: F.lines("Điểm nổi bật") }, { one: "công cụ" }),
+  gains: F.list("Doanh nghiệp nhận được", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề"), d: F.area("Mô tả", { rows: 2 }) }, { one: "lợi ích" }),
+  steps: F.list("Quy trình", { t: F.text("Bước"), d: F.area("Mô tả", { rows: 2 }) }, { one: "bước" }),
+  why: F.lines("Vì sao chọn tôi"), priceNote: F.area("Ghi chú phí", { rows: 2 }), scope: F.area("Phạm vi dịch vụ", { rows: 3 })
+};
+
+/* ---------- Các tab ---------- */
+let CUR = "", CUR_POS = null;
+const TABS = {};
+function show(tab) {
+  CUR = tab; $$("#side button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const m = $("#main"); m.innerHTML = ""; m.scrollTop = 0;
+  if (!["connect", "help"].includes(tab) && !D) { m.appendChild(h(`<div class="note">Đang tải dữ liệu…</div>`)); return; }
+  TABS[tab](m); try { history.replaceState(null, "", "#" + tab); } catch (e) {}
+  setPrevPage();
+}
+$$("#side button").forEach(b => b.onclick = () => { CUR_POS = null; show(b.dataset.tab); });
+
+TABS.connect = m => {
+  m.appendChild(h(`<div><h1>🔑 Kết nối GitHub</h1><p class="sub">Trang quản trị cần “chìa khóa” (token) để lưu thay đổi lên kho <code>vandq9-gif/cv</code>.</p></div>`));
+  const c = h(`<div class="card"><h3>Token của anh</h3><p class="sub" style="margin-bottom:8px">Chỉ lưu trong trình duyệt này. Máy khác thì nhập lại.</p>
+    <div class="row"><input type="password" id="tk" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn pri" id="tk-save">Lưu &amp; kiểm tra</button><button class="btn bad" id="tk-del">Xóa khỏi máy này</button></div><div id="tk-st" style="margin-top:12px"></div></div>`);
+  m.appendChild(c);
+  const st = $("#tk-st", c);
+  const check = async () => {
+    if (!token()) { st.innerHTML = `<div class="note">Chưa có token trên máy này.</div>`; return; }
+    st.textContent = "Đang kiểm tra…";
+    try { const r = await gh(`/repos/${REPO}`); st.innerHTML = r.permissions && r.permissions.push ? `<div class="ok">✅ Đã kết nối kho <b>${esc(r.full_name)}</b>, có quyền sửa.</div>` : `<div class="err">Token đọc được kho nhưng <b>chưa có quyền ghi</b> (Contents: Read and write).</div>`; }
+    catch (e) { st.innerHTML = `<div class="err">❌ ${esc(e.message)}. Token sai, hết hạn hoặc <b>chưa được cấp quyền cho kho cv</b>.</div>`; }
+  };
+  $("#tk-save", c).onclick = async () => { const v = $("#tk", c).value.trim(); if (!v) return; localStorage.setItem("cv_adm_token", v); $("#tk", c).value = ""; await check(); await loadData(); };
+  $("#tk-del", c).onclick = () => { localStorage.removeItem("cv_adm_token"); check(); };
+  check();
+  m.appendChild(h(`<div class="card"><h3>Dùng lại token của web chính</h3><ol class="steps">
+    <li>Mở <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">danh sách token</a>, bấm vào token đang dùng cho vandq.id.vn.</li>
+    <li>Bấm <b>Edit</b> → mục <b>Repository access</b> → chọn thêm kho <code>vandq9-gif/cv</code> → <b>Update</b>.</li>
+    <li>Quyền <b>Contents: Read and write</b> giữ nguyên. Dán lại token vào ô trên.</li></ol>
+    <p class="hint">Nếu không còn giữ token cũ: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo token mới</a>, chọn 2 kho <code>vandq-cv</code> và <code>cv</code>, quyền Contents: Read and write.</p></div>`));
+};
+TABS.info = m => {
+  m.appendChild(h(`<div><h1>👤 Thông tin chung</h1><p class="sub">Dùng cho mọi trang và mọi mẫu CV in.</p></div>`));
+  m.appendChild(form("Thông tin cá nhân", SC_PERSON, D.person));
+  m.appendChild(form("Giao diện", SC_LOOK, D));
+};
+TABS.edu = m => {
+  m.appendChild(h(`<div><h1>🎓 Học vấn, giải thưởng, ngoại ngữ</h1><p class="sub">Hiện ở mọi trang vị trí và bản CV in.</p></div>`));
+  m.appendChild(form("Học vấn & giải thưởng", SC_EDU, D));
+};
+TABS.positions = m => {
+  if (CUR_POS != null && D.positions[CUR_POS]) {
+    const p = D.positions[CUR_POS];
+    m.appendChild(h(`<div class="row" style="align-items:center;margin-bottom:10px"><button class="btn sm" id="back">← Danh sách vị trí</button><a class="btn sm" href="../${esc(p.slug)}/" target="_blank">Mở trang ↗</a></div>`));
+    $("#back", m).onclick = () => { CUR_POS = null; show("positions"); };
+    m.appendChild(h(`<div><h1>${esc(p.title)}</h1><p class="sub">Đường link: cv.vandq.id.vn/<b>${esc(p.slug)}</b>/</p></div>`));
+    m.appendChild(form("Nội dung trang", SC_POS, p));
+    return;
+  }
+  m.appendChild(h(`<div><h1>📄 Vị trí ứng tuyển</h1><p class="sub">Mỗi vị trí là một trang riêng để gửi nhà tuyển dụng.</p></div>`));
+  const l = h(`<div class="poslist"></div>`); m.appendChild(l);
+  const draw = () => {
+    l.innerHTML = "";
+    D.positions.forEach((p, i) => {
+      const r = h(`<div class="posrow"><b>${esc(p.title)}<small>/${esc(p.slug)}/</small></b><button class="btn sm" data-o="up">↑</button><button class="btn sm" data-o="dn">↓</button><button class="btn sm pri" data-o="ed">✏️ Sửa</button><button class="btn sm" data-o="cp">⧉ Nhân bản</button><button class="btn sm bad" data-o="rm">✕</button></div>`);
+      $$("[data-o]", r).forEach(b => b.onclick = async () => {
+        const a = D.positions, o = b.dataset.o;
+        if (o === "ed") { CUR_POS = i; show("positions"); return; }
+        if (o === "up" && i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]];
+        else if (o === "dn" && i < a.length - 1) [a[i + 1], a[i]] = [a[i], a[i + 1]];
+        else if (o === "cp") { const t = await ask("Tên vị trí mới:", true, p.title + " (bản sao)"); if (!t) return; const n = JSON.parse(JSON.stringify(p)); n.title = t; n.slug = uniqSlug(t); a.splice(i + 1, 0, n); }
+        else if (o === "rm") { if (!await ask(`Xóa vị trí "${p.title}"?\nTrang /${p.slug}/ sẽ bị gỡ khỏi web khi xuất bản.`)) return; a.splice(i, 1); }
+        else return;
+        changed(); draw();
+      });
+      l.appendChild(r);
+    });
+  };
+  draw();
+  const add = h(`<button class="btn pri" style="margin-top:12px">＋ Thêm vị trí mới</button>`);
+  add.onclick = async () => {
+    const t = await ask("Tên vị trí mới (ví dụ: Nhân viên QA):", true); if (!t) return;
+    const base = JSON.parse(JSON.stringify(D.positions[0] || {}));
+    Object.assign(base, { title: t, slug: uniqSlug(t), tag: "", short: "", lead: "" });
+    D.positions.push(base); changed(); CUR_POS = D.positions.length - 1; show("positions");
+    toast("Đã tạo từ vị trí đầu tiên – sửa lại nội dung cho phù hợp.");
+  };
+  m.appendChild(add);
+};
+TABS.service = m => {
+  m.appendChild(h(`<div><h1>💼 Dịch vụ kế toán</h1><p class="sub">Trang cv.vandq.id.vn/${esc(D.service.slug)}/</p></div>`));
+  m.appendChild(form("Nội dung trang dịch vụ", SC_SVC, D.service));
+};
+TABS.help = m => {
+  m.appendChild(h(`<div><h1>❓ Hướng dẫn</h1></div>`));
+  m.appendChild(h(`<div class="card"><ol class="steps">
+    <li>Lần đầu: vào <b>🔑 Kết nối GitHub</b>, dán token.</li>
+    <li>Chọn mục bên trái, sửa chữ trực tiếp. Khung <b>Xem thử</b> bên phải cập nhật ngay.</li>
+    <li>Ảnh: bấm <b>⬆ Đổi ảnh</b>, chọn ảnh trong máy (tự thu nhỏ cho nhẹ).</li>
+    <li>Xong bấm <b>🚀 Xuất bản</b>. Khoảng 1 phút sau web cập nhật; bấm Ctrl+F5 để xem bản mới.</li>
+    <li>Thêm vị trí mới: mục <b>📄 Vị trí ứng tuyển</b> → <b>＋ Thêm vị trí mới</b> hoặc <b>⧉ Nhân bản</b> một vị trí có sẵn rồi sửa.</li></ol></div>`));
+};
+function slugify(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "vi-tri"; }
+function uniqSlug(t) { const used = D.positions.map(p => p.slug).concat([D.service.slug, "admin", "css", "js", "images", "tools"]); let s = slugify(t), k = s, i = 2; while (used.includes(k)) k = s + "-" + i++; return k; }
+
+/* ---------- Xem thử ---------- */
+let pt = null;
+function schedulePreview() { clearTimeout(pt); pt = setTimeout(renderPreview, 350); }
+function previewData() {
+  const s = JSON.stringify(D).replace(/"(images\/uploads\/[^"]+)"/g, (m, p) => IMG[p] ? JSON.stringify(IMG[p].url) : m);
+  return s.replace(/</g, "\\u003c");
+}
+function setPrevPage() {
+  if (!D) return;
+  const sel = $("#prev-page"), cur = sel.value;
+  sel.innerHTML = `<option value="home">Trang đầu</option>` + D.positions.map(p => `<option value="pos:${esc(p.slug)}">${esc(p.title)}</option>`).join("") + `<option value="service">${esc(D.service.title)}</option>`;
+  let want = cur;
+  if (CUR === "positions" && CUR_POS != null && D.positions[CUR_POS]) want = "pos:" + D.positions[CUR_POS].slug;
+  else if (CUR === "service") want = "service";
+  else if (CUR === "info") want = cur || "home";
+  sel.value = [...sel.options].some(o => o.value === want) ? want : "home";
+  renderPreview();
+}
+function renderPreview() {
+  if (!D) return;
+  const v = $("#prev-page").value || "home";
+  const attrs = v === "home" ? `data-page="home"` : v === "service" ? `data-page="service"` : `data-page="pos" data-slug="${esc(v.slice(4))}"`;
+  const fr = $("#prev"), y = fr.contentWindow ? fr.contentWindow.scrollY : 0;
+  const base = location.href.replace(/admin\/.*$/, "");
+  fr.srcdoc = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${base}" target="_blank">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="css/site.css?t=${Date.now()}"><style>.rv{opacity:1!important;transform:none!important}</style></head>
+  <body ${attrs} data-root=""><div id="app"></div><script>const CV=${previewData()};<\/script><script src="js/app.js?t=${Date.now()}"><\/script>${v.startsWith("pos:") ? `<script src="js/print.js?t=${Date.now()}"><\/script>` : ""}
+  <script>addEventListener("load",()=>scrollTo(0,${y}))<\/script></body></html>`;
+}
+$("#prev-page").onchange = renderPreview;
+$("#btn-prev").onclick = () => { $("#prevwrap").classList.toggle("show"); renderPreview(); };
+$("#prev-close").onclick = () => $("#prevwrap").classList.remove("show");
+$("#prev-mobile").onclick = () => { const f = $("#prev"); f.style.maxWidth = f.style.maxWidth ? "" : "390px"; f.style.margin = "0 auto"; };
+
+/* ---------- Xuất bản ---------- */
+function pageHTML(root, attrs, title, desc, pr, V) {
+  const e = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}</title>
+<meta name="description" content="${e(desc)}">
+<meta property="og:title" content="${e(title)}">
+<meta property="og:description" content="${e(desc)}">
+<meta property="og:image" content="https://cv.vandq.id.vn/${e(D.person.photo)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="${root}css/site.css?v=${V}">
+</head>
+<body ${attrs}>
+<div id="app"><noscript><p style="padding:24px">${e(title)} – ${e(desc)}</p></noscript></div>
+<script src="${root}js/data.js?v=${V}"><\/script>
+<script src="${root}js/app.js?v=${V}"><\/script>
+${pr ? `<script src="${root}js/print.js?v=${V}"><\/script>\n` : ""}</body>
+</html>
+`;
+}
+function buildFiles() {
+  const V = new Date().toISOString().replace(/\D/g, "").slice(0, 12), n = D.person.name, files = {};
+  files["js/data.js"] = { text: "/* ====== DỮ LIỆU WEB CV – sửa trong /admin hoặc sửa trực tiếp file này ====== */\nconst CV = " + JSON.stringify(D, null, 2) + ";\n" };
+  files["index.html"] = { text: pageHTML("", `data-page="home" data-root=""`, `${n} – Hồ sơ ứng tuyển`, D.person.intro, false, V) };
+  D.positions.forEach(p => files[`${p.slug}/index.html`] = { text: pageHTML("../", `data-page="pos" data-slug="${p.slug}" data-root="../"`, `${n} – ${p.title}`, p.lead, true, V) });
+  const S = D.service; files[`${S.slug}/index.html`] = { text: pageHTML("../", `data-page="service" data-root="../"`, `${S.title} – ${n}`, S.lead, false, V) };
+  const now = D.positions.map(p => p.slug).concat([S.slug]);
+  ORIG_SLUGS.filter(s => !now.includes(s)).forEach(s => files[`${s}/index.html`] = { del: true });
+  for (const p in IMG) files[p] = { b64: IMG[p].b64 };
+  return files;
+}
+async function publish(say) {
+  say("Đang đọc bản hiện tại trên GitHub…");
+  const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`), base = ref.object.sha;
+  const bc = await gh(`/repos/${REPO}/git/commits/${base}`);
+  const files = buildFiles(), keys = Object.keys(files), tree = [];
+  let i = 0;
+  for (const p of keys) {
+    i++; say(`Đang tải lên ${i}/${keys.length}: ${p}`);
+    const f = files[p];
+    if (f.del) { tree.push({ path: p, mode: "100644", type: "blob", sha: null }); continue; }
+    const blob = await gh(`/repos/${REPO}/git/blobs`, { method: "POST", body: JSON.stringify(f.b64 ? { content: f.b64, encoding: "base64" } : { content: f.text, encoding: "utf-8" }) });
+    tree.push({ path: p, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  say("Đang lưu…");
+  const nt = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: bc.tree.sha, tree }) });
+  const c = await gh(`/repos/${REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message: "Sửa web CV qua trang quản trị", tree: nt.sha, parents: [base] }) });
+  await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
+  ORIG_SLUGS = D.positions.map(p => p.slug).concat([D.service.slug]);
+  DIRTY = false; for (const k in IMG) delete IMG[k]; upd();
+}
+$("#btn-publish").onclick = () => {
+  if (!token()) { show("connect"); return toast("Cần kết nối GitHub trước."); }
+  const m = h(`<div class="modal"><div class="box"><h3 style="margin-top:0">🚀 Xuất bản lên web</h3><p class="sub">Lưu toàn bộ thay đổi lên GitHub. Web cập nhật sau khoảng 1 phút.</p><div id="pst"></div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-x>Đóng</button><button class="btn pri" data-go>Xuất bản ngay</button></div></div></div>`);
+  document.body.appendChild(m);
+  $("[data-x]", m).onclick = () => m.remove();
+  $("[data-go]", m).onclick = async () => {
+    const st = $("#pst", m), go = $("[data-go]", m); go.disabled = true;
+    try { await publish(s => st.innerHTML = `<div class="note">${esc(s)}</div>`); st.innerHTML = `<div class="ok">✅ Đã xuất bản. Khoảng 1 phút sau mở web và bấm Ctrl+F5.</div>`; go.textContent = "Xong"; go.disabled = false; go.onclick = () => m.remove(); }
+    catch (e) { st.innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`; go.disabled = false; }
+  };
+};
+$("#btn-discard").onclick = async () => { if (!DIRTY && !Object.keys(IMG).length) return toast("Chưa có thay đổi."); if (!await ask("Bỏ toàn bộ thay đổi chưa xuất bản?")) return; await loadData(); CUR_POS = null; show(CUR); toast("Đã bỏ thay đổi."); };
+
+/* ---------- Khởi động ---------- */
+loadData().then(() => { const t = (location.hash || "").slice(1); show(TABS[t] ? t : (token() ? "info" : "connect")); }).catch(e => { $("#main").innerHTML = `<div class="err">❌ ${esc(e.message)}</div>`; });
+})();
+</script>
+</body>
+</html>
