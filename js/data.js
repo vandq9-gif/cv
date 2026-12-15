@@ -4,7 +4,7 @@ const CV = {
   "person": {
     "name": "Đinh Quý Văn",
     "photo": "images/avatar.jpg",
-    "intro": "9 năm sản xuất điện tử · Tổ trưởng 65 người · Trợ lý Giám đốc · Kế toán nội bộ.",
+    "intro": "9 năm sản xuất điện tử · Unit Leader quản lý 65 người · Trợ lý Giám đốc · Kế toán nội bộ.",
     "area": "Hải Phòng",
     "phone": "0777001183",
     "zalo": "0777001183",
@@ -43,7 +43,7 @@ const CV = {
       "tag": "Ưu tiên",
       "title": "Tổ trưởng sản xuất / Tổ trưởng chất lượng (QC)",
       "short": "9 năm dây chuyền TV OLED · quản lý tới 65 người · tỷ lệ lỗi 10% → 4%",
-      "lead": "9 năm sản xuất TV OLED tại LG Display VH, từ công nhân chuyền lên tổ trưởng.",
+      "lead": "9 năm tại LG Display VH: 3 năm Tổ phó, 6 năm Unit Leader (tổ trưởng sản xuất) dây chuyền TV OLED.",
       "metrics": [
         {
           "v": "9 năm",
@@ -75,14 +75,14 @@ const CV = {
         },
         {
           "icon": "flag",
-          "t": "Đi lên từ chuyền",
-          "d": "4 năm đứng chuyền rồi mới lên tổ trưởng, hiểu việc công nhân."
+          "t": "Gắn bó, có lộ trình",
+          "d": "9 năm một công ty, từ Tổ phó lên Unit Leader quản lý 65 người."
         }
       ],
       "match": [
         {
           "need": "Quản lý tổ, phân công ca",
-          "have": "Tổ trưởng sản xuất 2021 – 2026, quản lý tới 65 người, đào tạo người mới"
+          "have": "Unit Leader (tổ trưởng) 2020 – 2026, quản lý tới 65 người, đào tạo người mới"
         },
         {
           "need": "Kiểm soát chất lượng, giảm lỗi",
@@ -103,8 +103,8 @@ const CV = {
       ],
       "experience": [
         {
-          "time": "2021 – 2026",
-          "role": "Tổ trưởng sản xuất",
+          "time": "2020 – 2026",
+          "role": "Unit Leader (Tổ trưởng sản xuất)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED; phân công ca theo kế hoạch sản xuất.",
@@ -113,12 +113,13 @@ const CV = {
           ]
         },
         {
-          "time": "2017 – 2021",
-          "role": "Công nhân sản xuất → điều phối nhóm",
+          "time": "2017 – 2020",
+          "role": "Tổ phó sản xuất",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
+            "Hỗ trợ tổ trưởng điều hành chuyền, phân công và kèm cặp công nhân.",
             "Tham gia lắp đặt, chạy thử dây chuyền OLED TV mới và kiểm chứng sản xuất hàng loạt.",
-            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi; tuân thủ an toàn lao động, bảo mật."
+            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động."
           ]
         },
         {
@@ -226,7 +227,7 @@ const CV = {
         },
         {
           "time": "2017 – 2026",
-          "role": "Công nhân → Tổ trưởng sản xuất",
+          "role": "Tổ phó → Unit Leader (Tổ trưởng sản xuất)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Quản lý tổ tới 65 người vận hành dây chuyền TV OLED theo kế hoạch sản xuất.",
@@ -251,7 +252,7 @@ const CV = {
       "tag": "",
       "title": "Giám sát / Quản lý sản xuất",
       "short": "Kế hoạch sản xuất · cải tiến tact time · báo cáo bằng số liệu",
-      "lead": "9 năm sản xuất tại LG Display VH, quản lý tới 65 người, thêm kinh nghiệm điều phối dự án.",
+      "lead": "9 năm tại LG Display VH (Tổ phó → Unit Leader), quản lý tới 65 người; thêm kinh nghiệm điều phối dự án.",
       "metrics": [
         {
           "v": "9 năm",
@@ -307,8 +308,8 @@ const CV = {
       ],
       "experience": [
         {
-          "time": "2021 – 2026",
-          "role": "Tổ trưởng sản xuất",
+          "time": "2020 – 2026",
+          "role": "Unit Leader (Tổ trưởng sản xuất)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Quản lý tổ tới 65 người vận hành dây chuyền lắp ráp, sửa chữa TV OLED theo kế hoạch.",
@@ -326,11 +327,13 @@ const CV = {
           ]
         },
         {
-          "time": "2017 – 2021",
-          "role": "Công nhân sản xuất → điều phối nhóm",
+          "time": "2017 – 2020",
+          "role": "Tổ phó sản xuất",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
-            "Lắp đặt, chạy thử dây chuyền mới và kiểm chứng sản xuất hàng loạt; được chuyên gia Hàn Quốc đào tạo."
+            "Hỗ trợ tổ trưởng điều hành chuyền, phân công và kèm cặp công nhân.",
+            "Tham gia lắp đặt, chạy thử dây chuyền OLED TV mới và kiểm chứng sản xuất hàng loạt.",
+            "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động."
           ]
         }
       ],
@@ -426,7 +429,7 @@ const CV = {
         },
         {
           "time": "2017 – 2026",
-          "role": "Công nhân → Tổ trưởng sản xuất",
+          "role": "Tổ phó → Unit Leader (Tổ trưởng sản xuất)",
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Quản lý, phân công, đào tạo tới 65 người; báo cáo sản xuất định kỳ.",
@@ -511,5 +514,6 @@ const CV = {
     "scope": "Phạm vi: kế toán nội bộ và sổ sách quản trị. Việc ký báo cáo tài chính, nộp tờ khai thuế thay doanh nghiệp do kế toán thuế hoặc đại lý thuế của doanh nghiệp đảm nhận – tôi phối hợp chuẩn bị số liệu.",
     "priceNote": "Báo giá sau khi xem khối lượng công việc và doanh thu thực tế.",
     "sub": "Cho doanh nghiệp nhỏ, hộ kinh doanh, xưởng gia công"
-  }
+  },
+  "cover": "images/cover.jpg"
 };

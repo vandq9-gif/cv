@@ -23,7 +23,7 @@
     <div class="nav-r">${page !== "home" ? `<a class="lk" href="${root}./">Các vị trí ứng tuyển</a>` : `<a class="lk" href="${esc(P.fullProfile)}">Hồ sơ đầy đủ</a>`}
       ${pdf ? `<button class="btn btn-pri" type="button" data-pdf>Tải CV PDF</button>` : `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo</a>`}</div>
   </nav></div>`;
-  const hero = (eyebrow, h1, sub, lead, acts) => `<header class="hero"><div class="wrap hero-in">
+  const hero = (eyebrow, h1, sub, lead, acts) => `<header class="hero${CV.cover ? " cover" : ""}" style="${CV.cover ? `--cover:url('${root}${esc(CV.cover)}')` : ""}"><div class="wrap hero-in">
     <div class="hero-txt"><span class="eyebrow">${esc(eyebrow)}</span><h1>${br(h1)}</h1><p class="sub">${esc(sub)}</p><p class="lead">${esc(lead)}</p><div class="acts">${acts}</div></div>
     <div class="photo"><img src="${root}${esc(P.photo)}" alt="Ảnh ${esc(P.name)}"></div>
   </div></header>`;
@@ -74,6 +74,6 @@
   }
   document.getElementById("app").innerHTML = html;
   document.querySelectorAll("[data-pdf]").forEach(b => b.addEventListener("click", () => {
-    const t = document.title; window.print(); document.title = t;
+    if (window.CVP) window.CVP.open(); else window.print();
   }));
 })();
