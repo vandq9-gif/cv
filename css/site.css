@@ -297,3 +297,15 @@ section:has(.steps.flow .rv.in) .steps.flow::before{transform:scaleX(1)}
   .svc-hero.cover{background-position:0 0,60% 0}
   .hero.cover .hero-in{padding-top:230px}
 }
+
+/* Trang đầu & vị trí: ảnh bìa mờ phía sau, ảnh hồ sơ là chính */
+.hero.cover:not(.svc-hero){position:relative;overflow:hidden;background:#0f1d33!important}
+.hero.cover:not(.svc-hero)::before{content:"";position:absolute;inset:-24px;background:var(--cover) right center/cover no-repeat;filter:blur(3px) brightness(.85);transform:scale(1.04)}
+.hero.cover:not(.svc-hero)::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(10,20,35,.8) 0%,rgba(10,20,35,.45) 50%,rgba(10,20,35,.15) 100%)}
+.hero.cover:not(.svc-hero) .hero-in{position:relative;z-index:1;min-height:0}
+.hero.cover .photo{visibility:visible}
+@media (max-width:860px){
+  .hero.cover:not(.svc-hero) .photo{display:block}
+  .hero.cover:not(.svc-hero) .hero-in{padding-top:32px}
+  .hero.cover:not(.svc-hero)::before{background-position:80% center}
+}
