@@ -219,7 +219,7 @@ const SC_PERSON = {
 const SC_LOOK = { tone: F.sel("Tông màu web", { reu: "Xanh rêu", than: "Xanh than", nau: "Nâu ấm" }), cover: F.image("Ảnh bìa đầu trang", { max: 2000 }) };
 const SC_EDU = { education: F.list("Học vấn & chứng chỉ", { title: F.text("Tên"), org: F.text("Trường / nơi cấp"), time: F.text("Thời gian") }, { one: "bằng cấp" }), awards: F.lines("Giải thưởng"), languages: F.lines("Ngoại ngữ") };
 const SC_POS = {
-  title: F.text("Tên vị trí"), cover: F.image("Ảnh bìa riêng của vị trí này", { max: 2000, hint: "Để trống thì dùng ảnh bìa chung." }), tag: F.text("Nhãn nhỏ", { hint: "Ví dụ: Ưu tiên. Để trống nếu không cần." }),
+  title: F.text("Tên vị trí"), shareTitle: F.text("Tiêu đề khi chia sẻ link (Zalo, Facebook)", { hint: "Để trống thì dùng tên trang." }), shareDesc: F.text("Dòng nhỏ khi chia sẻ link"), cover: F.image("Ảnh bìa riêng của vị trí này", { max: 2000, hint: "Để trống thì dùng ảnh bìa chung." }), tag: F.text("Nhãn nhỏ", { hint: "Ví dụ: Ưu tiên. Để trống nếu không cần." }),
   short: F.text("Mô tả ngắn ở trang đầu"), lead: F.area("Giới thiệu 1 câu (dưới tên vị trí)"),
   metrics: F.list("4 con số nổi bật", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
   values: F.list("Điểm mạnh", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề ngắn"), d: F.area("Bằng chứng (1 dòng)", { rows: 2 }) }, { one: "điểm mạnh" }),
@@ -228,7 +228,7 @@ const SC_POS = {
   skills: F.lines("Kỹ năng"), ctaNote: F.text("Dòng chữ ở khối liên hệ cuối trang")
 };
 const SC_SVC = {
-  title: F.text("Tên dịch vụ"), cover: F.image("Ảnh bìa trang dịch vụ", { max: 2000 }), sub: F.text("Dòng phụ"), lead: F.area("Giới thiệu"),
+  title: F.text("Tên dịch vụ"), shareTitle: F.text("Tiêu đề khi chia sẻ link (Zalo, Facebook)", { hint: "Để trống thì dùng tên trang." }), shareDesc: F.text("Dòng nhỏ khi chia sẻ link"), cover: F.image("Ảnh bìa trang dịch vụ", { max: 2000 }), sub: F.text("Dòng phụ"), lead: F.area("Giới thiệu"),
   badges: F.lines("Nhãn nổi trên ảnh đầu trang"),
   highlights: F.list("Dải số liệu", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
   jobs: F.list("Nhận làm", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề"), d: F.area("Mô tả", { rows: 2 }) }, { one: "việc" }),
@@ -370,7 +370,8 @@ $("#prev-close").onclick = () => $("#prevwrap").classList.remove("show");
 $("#prev-mobile").onclick = () => { const f = $("#prev"); f.style.maxWidth = f.style.maxWidth ? "" : "390px"; f.style.margin = "0 auto"; };
 
 /* ---------- Xuất bản ---------- */
-function pageHTML(root, attrs, title, desc, pr, V, key = "home", url = "") {
+function pageHTML(root, attrs, title, desc, pr, V, key = "home", url = "", st = "", sd = "") {
+  st = st || title; sd = sd || desc;
   const e = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -379,8 +380,8 @@ function pageHTML(root, attrs, title, desc, pr, V, key = "home", url = "") {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title>
 <meta name="description" content="${e(desc)}">
-<meta property="og:title" content="${e(title)}">
-<meta property="og:description" content="${e(desc)}">
+<meta property="og:title" content="${e(st)}">
+<meta property="og:description" content="${e(sd)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Đinh Quý Văn – Hồ sơ ứng tuyển">
 <meta property="og:url" content="https://cv.vandq.id.vn/${e(url)}">
@@ -404,8 +405,8 @@ function buildFiles() {
   const V = new Date().toISOString().replace(/\D/g, "").slice(0, 12), n = D.person.name, files = {};
   files["js/data.js"] = { text: "/* ====== DỮ LIỆU WEB CV – sửa trong /admin hoặc sửa trực tiếp file này ====== */\nconst CV = " + JSON.stringify(D, null, 2) + ";\n" };
   files["index.html"] = { text: pageHTML("", `data-page="home" data-root=""`, `${n} – Hồ sơ ứng tuyển`, D.person.intro, false, V) };
-  D.positions.forEach(p => files[`${p.slug}/index.html`] = { text: pageHTML("../", `data-page="pos" data-slug="${p.slug}" data-root="../"`, `${n} – ${p.title}`, p.lead, true, V, p.slug, p.slug + "/") });
-  const S = D.service; files[`${S.slug}/index.html`] = { text: pageHTML("../", `data-page="service" data-root="../"`, `${S.title} – ${n}`, S.lead, false, V, S.slug, S.slug + "/") };
+  D.positions.forEach(p => files[`${p.slug}/index.html`] = { text: pageHTML("../", `data-page="pos" data-slug="${p.slug}" data-root="../"`, `${n} – ${p.title}`, p.lead, true, V, p.slug, p.slug + "/", p.shareTitle, p.shareDesc) });
+  const S = D.service; files[`${S.slug}/index.html`] = { text: pageHTML("../", `data-page="service" data-root="../"`, `${S.title} – ${n}`, S.lead, false, V, S.slug, S.slug + "/", S.shareTitle, S.shareDesc) };
   const now = D.positions.map(p => p.slug).concat([S.slug]);
   ORIG_SLUGS.filter(s => !now.includes(s)).forEach(s => files[`${s}/index.html`] = { del: true });
   for (const p in IMG) files[p] = { b64: IMG[p].b64 };

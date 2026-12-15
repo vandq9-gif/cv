@@ -4,7 +4,8 @@ os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 src = open('js/data.js', encoding='utf-8').read(); d = json.loads(src[src.index('{'):src.rindex('}') + 1])
 V = time.strftime('%Y%m%d%H%M')
 def esc(s): return str(s).replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
-def page(path, root, attrs, title, desc, pr=False, key='home', url=''):
+def page(path, root, attrs, title, desc, pr=False, key='home', url='', st='', sd=''):
+    st = st or title; sd = sd or desc
     og = d.get('og', {}).get(key) or d['person']['photo']
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     open(path, 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
@@ -14,8 +15,8 @@ def page(path, root, attrs, title, desc, pr=False, key='home', url=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(st)}">
+<meta property="og:description" content="{esc(sd)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Đinh Quý Văn – Hồ sơ ứng tuyển">
 <meta property="og:url" content="https://cv.vandq.id.vn/{url}">
@@ -38,7 +39,7 @@ def page(path, root, attrs, title, desc, pr=False, key='home', url=''):
 n = d['person']['name']
 page('index.html', '', 'data-page="home" data-root=""', f'{n} – Hồ sơ ứng tuyển', d['person']['intro'])
 for p in d['positions']:
-    page(f"{p['slug']}/index.html", '../', f'data-page="pos" data-slug="{p["slug"]}" data-root="../"', f"{n} – {p['title']}", p['lead'], True, p['slug'], p['slug'] + '/')
+    page(f"{p['slug']}/index.html", '../', f'data-page="pos" data-slug="{p["slug"]}" data-root="../"', f"{n} – {p['title']}", p['lead'], True, p['slug'], p['slug'] + '/', p.get('shareTitle', ''), p.get('shareDesc', ''))
 S = d['service']
-page(f"{S['slug']}/index.html", '../', 'data-page="service" data-root="../"', f"{S['title']} – {n}", S['lead'], False, S['slug'], S['slug'] + '/')
+page(f"{S['slug']}/index.html", '../', 'data-page="service" data-root="../"', f"{S['title']} – {n}", S['lead'], False, S['slug'], S['slug'] + '/', S.get('shareTitle', ''), S.get('shareDesc', ''))
 print('ok', V)

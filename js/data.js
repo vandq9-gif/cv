@@ -638,7 +638,9 @@ const CV = {
         "d": "Chỉ dùng cho công việc được giao, bàn giao đầy đủ khi kết thúc."
       }
     ],
-    "cover": "images/cover-dich-vu.jpg"
+    "cover": "images/cover-dich-vu.jpg",
+    "shareTitle": "Kế toán nội bộ - Đinh Văn",
+    "shareDesc": "Kế toán - Nhân Sự - Công Lương"
   },
   "cover": "images/cover-van-phong.jpg",
   "og": {
