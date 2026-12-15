@@ -23,10 +23,10 @@
     <div class="nav-r">${page !== "home" ? `<a class="lk" href="${root}./">Các vị trí ứng tuyển</a>` : `<a class="lk" href="${esc(P.fullProfile)}">Hồ sơ đầy đủ</a>`}
       ${pdf ? `<button class="btn btn-pri" type="button" data-pdf>Tải CV PDF</button>` : `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Nhắn Zalo</a>`}</div>
   </nav></div>`;
-  const hero = (eyebrow, h1, sub, lead, acts) => `<header class="hero${CV.cover ? " cover" : ""}" style="${CV.cover ? `--cover:url('${esc(new URL(root + CV.cover, document.baseURI).href)}')` : ""}"><div class="wrap hero-in">
+  const hero = (eyebrow, h1, sub, lead, acts, cov) => { cov = cov || CV.cover; return `<header class="hero${cov ? " cover" : ""}" style="${cov ? `--cover:url('${esc(new URL(root + cov, document.baseURI).href)}')` : ""}"><div class="wrap hero-in">
     <div class="hero-txt"><span class="eyebrow">${esc(eyebrow)}</span><h1>${br(h1)}</h1><p class="sub">${esc(sub)}</p><p class="lead">${esc(lead)}</p><div class="acts">${acts}</div></div>
     <div class="photo"><img src="${root}${esc(P.photo)}" alt="Ảnh ${esc(P.name)}"></div>
-  </div></header>`;
+  </div></header>`; };
   const metrics = ms => `<section class="metrics">${ms.map(m => `<div class="metric"><b>${esc(m.v)}</b><span>${esc(m.l)}</span></div>`).join("")}</section>`;
   const cards = (title, list) => `<section><h2 class="sec">${esc(title)}</h2><div class="cards">${list.map(v => `<div class="card">${ico(v.icon)}<b>${esc(v.t)}</b><p>${esc(v.d)}</p></div>`).join("")}</div></section>`;
   const cta = note => `<section class="cta"><div><b>Liên hệ phỏng vấn</b><span>${esc(note || P.area)}</span></div>
@@ -50,7 +50,7 @@
     const exp = p.experience.map(e => `<div class="job"><span class="when">${esc(e.time)}</span><h3>${esc(e.role)}</h3><div class="org">${esc(e.org)}</div><ul>${e.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("");
     const edu = CV.education.map(e => `<li>${esc(e.title)} – ${esc(e.org)} <small>(${esc(e.time)})</small></li>`).join("");
     html = nav(true) + hero("Hồ sơ ứng tuyển", P.name, p.title, p.lead,
-      `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Hẹn trao đổi qua Zalo</a><button class="btn btn-out" type="button" data-pdf>Tải CV PDF</button>`) +
+      `<a class="btn btn-pri" href="${zalo}" target="_blank" rel="noopener">Hẹn trao đổi qua Zalo</a><button class="btn btn-out" type="button" data-pdf>Tải CV PDF</button>`, p.cover) +
       `<div class="wrap"><main>${metrics(p.metrics)}${cards("Điểm mạnh", p.values)}
       <section><h2 class="sec">Đáp ứng yêu cầu</h2><div class="match"><div class="mrow head"><span>Yêu cầu</span><span>Kinh nghiệm thực tế</span></div>
       ${p.match.map(m => `<div class="mrow"><span class="need">${esc(m.need)}</span><span class="have">${check}<span>${esc(m.have)}</span></span></div>`).join("")}</div></section>

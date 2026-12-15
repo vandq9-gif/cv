@@ -150,7 +150,8 @@ const CV = {
         "MES / MAS / ECS",
         "Excel báo cáo"
       ],
-      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca"
+      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca",
+      "cover": "images/cover.jpg"
     },
     {
       "slug": "tro-ly-giam-doc",
@@ -254,7 +255,8 @@ const CV = {
         "Microsoft 365",
         "Số hóa bằng AI"
       ],
-      "ctaNote": "Hải Phòng · có thể bắt đầu sớm"
+      "ctaNote": "Hải Phòng · có thể bắt đầu sớm",
+      "cover": "images/cover-van-phong.jpg"
     },
     {
       "slug": "giam-sat-san-xuat",
@@ -364,7 +366,8 @@ const CV = {
         "Báo cáo sản xuất",
         "Số hóa quy trình"
       ],
-      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca"
+      "ctaNote": "Hải Phòng · sẵn sàng làm theo ca",
+      "cover": "images/cover.jpg"
     },
     {
       "slug": "hanh-chinh-nhan-su-ke-toan",
@@ -464,7 +467,8 @@ const CV = {
         "Excel",
         "Số hóa HCNS"
       ],
-      "ctaNote": "Hải Phòng · làm toàn thời gian"
+      "ctaNote": "Hải Phòng · làm toàn thời gian",
+      "cover": "images/cover-dich-vu.jpg"
     }
   ],
   "service": {

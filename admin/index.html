@@ -219,7 +219,7 @@ const SC_PERSON = {
 const SC_LOOK = { tone: F.sel("Tông màu web", { reu: "Xanh rêu", than: "Xanh than", nau: "Nâu ấm" }), cover: F.image("Ảnh bìa đầu trang", { max: 2000 }) };
 const SC_EDU = { education: F.list("Học vấn & chứng chỉ", { title: F.text("Tên"), org: F.text("Trường / nơi cấp"), time: F.text("Thời gian") }, { one: "bằng cấp" }), awards: F.lines("Giải thưởng"), languages: F.lines("Ngoại ngữ") };
 const SC_POS = {
-  title: F.text("Tên vị trí"), tag: F.text("Nhãn nhỏ", { hint: "Ví dụ: Ưu tiên. Để trống nếu không cần." }),
+  title: F.text("Tên vị trí"), cover: F.image("Ảnh bìa riêng của vị trí này", { max: 2000, hint: "Để trống thì dùng ảnh bìa chung." }), tag: F.text("Nhãn nhỏ", { hint: "Ví dụ: Ưu tiên. Để trống nếu không cần." }),
   short: F.text("Mô tả ngắn ở trang đầu"), lead: F.area("Giới thiệu 1 câu (dưới tên vị trí)"),
   metrics: F.list("4 con số nổi bật", { v: F.text("Số"), l: F.text("Chú thích") }, { one: "con số", cols: true }),
   values: F.list("Điểm mạnh", { icon: F.sel("Biểu tượng", ICONS), t: F.text("Tiêu đề ngắn"), d: F.area("Bằng chứng (1 dòng)", { rows: 2 }) }, { one: "điểm mạnh" }),
