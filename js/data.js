@@ -15,7 +15,7 @@ const CV = {
   },
   "education": [
     {
-      "title": "Quản trị Kinh doanh (đào tạo từ xa)",
+      "title": "Quản trị Kinh doanh",
       "org": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
       "time": "Sinh viên năm 3 · dự kiến tốt nghiệp 11/2027"
     },
@@ -31,7 +31,7 @@ const CV = {
     }
   ],
   "awards": [
-    "Leader A – LG Display VH (2023, 2025)",
+    "Leader A – LG Display VH (2023 - 2025)",
     "Best Practice Cost Improvement (09/2024)"
   ],
   "languages": [
