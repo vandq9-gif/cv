@@ -17,7 +17,7 @@ const CV = {
     {
       "title": "Quản trị Kinh doanh (đào tạo từ xa)",
       "org": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
-      "time": "Sinh viên năm 3"
+      "time": "Sinh viên năm 3 · dự kiến tốt nghiệp 11/2027"
     },
     {
       "title": "Chứng chỉ Kế toán Tổng hợp",
@@ -31,14 +31,122 @@ const CV = {
     }
   ],
   "awards": [
-    "Leader A – LG Display VH (2023 – 2025)",
+    "Leader A – LG Display VH (2023, 2024)",
     "Best Practice Cost Improvement (09/2024)"
   ],
   "languages": [
     "Tiếng Việt: bản ngữ",
-    "Tiếng Anh: đọc hiểu cơ bản, đang học thêm"
+    "Tiếng Anh: đang học"
   ],
   "positions": [
+    {
+      "slug": "chuyen-vien-cb",
+      "tag": "Mới",
+      "title": "Chuyên viên C&B (Tiền lương & Chế độ)",
+      "shareTitle": "Chuyên viên C&B - Đinh Văn",
+      "shareDesc": "Tiền lương - BHXH - Thuế TNCN",
+      "cover": "images/cover-van-phong.jpg",
+      "short": "Chấm công, tính lương, lương khoán · BHXH · thuế TNCN · quy chế lương",
+      "lead": "9 năm làm việc trong môi trường sản xuất, có kinh nghiệm thực tế về chấm công, tính lương, lương khoán, BHXH và thuế TNCN.",
+      "metrics": [
+        {
+          "v": "9 năm",
+          "l": "môi trường sản xuất"
+        },
+        {
+          "v": "65 người",
+          "l": "từng quản lý trực tiếp"
+        },
+        {
+          "v": "3 loại HĐ",
+          "l": "lao động · thử việc · khoán"
+        },
+        {
+          "v": "2",
+          "l": "chứng chỉ kế toán 2026"
+        }
+      ],
+      "values": [
+        {
+          "icon": "doc",
+          "t": "Tính lương có quy chế",
+          "d": "Tự soạn quy chế lương theo chức vụ, bậc và hiệu suất; tính tăng ca, phụ cấp, thưởng hằng tháng."
+        },
+        {
+          "icon": "shield",
+          "t": "Nắm BHXH & thuế TNCN",
+          "d": "Làm hồ sơ BHXH, khấu trừ thuế TNCN cho lao động chính thức, thử việc, khoán."
+        },
+        {
+          "icon": "spark",
+          "t": "Tự số hóa bảng lương",
+          "d": "Xây HR Portal và Excel chấm công – tính lương – tổng hợp BHXH, thuế."
+        }
+      ],
+      "match": [
+        {
+          "need": "Chấm công, tính lương, thưởng, phụ cấp, tăng ca",
+          "have": "Làm hằng tháng tại Công ty TNHH MB VH; tăng ca tính theo đơn giá giờ × 150% / 200% / 300%"
+        },
+        {
+          "need": "Xây dựng quy chế lương thưởng",
+          "have": "Soạn quy chế lương mới theo chức vụ, bậc, thưởng hiệu suất; ghi mức lương vào phụ lục HĐLĐ"
+        },
+        {
+          "need": "Hồ sơ BHXH",
+          "have": "Làm hồ sơ báo tăng, giảm lao động (TK1-TS, D02-TS)"
+        },
+        {
+          "need": "Thuế TNCN",
+          "have": "Khấu trừ hằng tháng, giảm trừ gia cảnh; khấu trừ 10% với thử việc, khoán, dịch vụ"
+        },
+        {
+          "need": "Hợp đồng lao động",
+          "have": "Quản lý HĐLĐ, thử việc, hợp đồng giao khoán và cung cấp dịch vụ"
+        },
+        {
+          "need": "Lương khoán, theo sản lượng",
+          "have": "Theo dõi gia công block tàu, tính tiền theo khối lượng (kg)"
+        }
+      ],
+      "experience": [
+        {
+          "time": "2026",
+          "role": "Trợ lý Giám đốc – phụ trách nhân sự, tiền lương",
+          "org": "Công ty TNHH MB VH · Hải Phòng",
+          "bullets": [
+            "Chấm công, tính lương, thưởng, phụ cấp, tăng ca cho người lao động.",
+            "Soạn quy chế lương thưởng theo chức vụ, bậc và hiệu suất.",
+            "Quản lý hợp đồng lao động, thử việc, giao khoán, dịch vụ.",
+            "Làm hồ sơ BHXH, khấu trừ thuế TNCN.",
+            "Theo dõi gia công block tàu, tính tiền theo khối lượng (kg).",
+            "Xây dựng HR Portal và bảng Excel quản lý nhân sự, lương."
+          ]
+        },
+        {
+          "time": "2017 – 2026",
+          "role": "Setup line → Tổ phó → Unit Leader (Tổ trưởng sản xuất)",
+          "org": "Công ty TNHH LG Display VH · Hải Phòng",
+          "bullets": [
+            "Dây chuyền TV OLED; Unit Leader 2021 – 2026, quản lý tổ tới 65 người.",
+            "Góp phần giảm tact time khoảng 10%, giảm tỷ lệ lỗi từ 10% xuống 4%.",
+            "Leader A năm 2023, 2024; Best Practice Cost Improvement (09/2024).",
+            "Sử dụng hệ thống MES, MAS, ECS."
+          ]
+        }
+      ],
+      "skills": [
+        "Excel: chấm công, bảng lương",
+        "Tổng hợp BHXH, thuế TNCN",
+        "Quy chế lương thưởng",
+        "HĐLĐ, thử việc, khoán",
+        "Đối chiếu số liệu",
+        "Quản lý đội nhóm",
+        "Cải tiến quy trình",
+        "Cẩn thận, trung thực, có trách nhiệm"
+      ],
+      "ctaNote": "Hải Phòng · có thể bắt đầu sớm"
+    },
     {
       "slug": "to-truong-san-xuat",
       "tag": "Ưu tiên",
@@ -99,7 +207,7 @@ const CV = {
         },
         {
           "need": "Tuân thủ an toàn, kỷ luật",
-          "have": "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động; Leader A 2023 – 2025"
+          "have": "Được chuyên gia Hàn Quốc đào tạo vận hành, kiểm soát lỗi, an toàn lao động; Leader A 2023, 2024"
         }
       ],
       "experience": [
@@ -233,7 +341,7 @@ const CV = {
           "org": "Công ty TNHH LG Display VH · Hải Phòng",
           "bullets": [
             "Quản lý tổ tới 65 người vận hành dây chuyền TV OLED theo kế hoạch sản xuất.",
-            "Giảm 10% tact time, tỷ lệ lỗi 10% → 4%; Leader A 2023 – 2025."
+            "Giảm 10% tact time, tỷ lệ lỗi 10% → 4%; Leader A 2023, 2024."
           ]
         },
         {
@@ -644,6 +752,7 @@ const CV = {
   },
   "cover": "images/cover-van-phong.jpg",
   "og": {
+    "chuyen-vien-cb": "images/og/chuyen-vien-cb.jpg",
     "dich-vu-ke-toan": "images/og/dich-vu-ke-toan.jpg",
     "giam-sat-san-xuat": "images/og/giam-sat-san-xuat.jpg",
     "hanh-chinh-nhan-su-ke-toan": "images/og/hanh-chinh-nhan-su-ke-toan.jpg",
