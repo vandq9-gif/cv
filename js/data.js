@@ -31,7 +31,7 @@ const CV = {
     }
   ],
   "awards": [
-    "Leader A – LG Display VH (2023, 2024)",
+    "Leader A – LG Display VH (2023, 2025)",
     "Best Practice Cost Improvement (09/2024)"
   ],
   "languages": [
